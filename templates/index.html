@@ -1,468 +1,2413 @@
+
 {% extends "base.html" %}
 
+{% block title %}
+Adyaprana Pradhan | Portfolio
+{% endblock %}
+
+{% block extra_head %}
+    <!-- Load the above-the-fold portrait before styles finish loading. -->
+    <link rel="preload" as="image" type="image/webp"
+          href="{{ url_for('static', filename='images/profile-home.webp') }}"
+          fetchpriority="high">
+{% endblock %}
+
+{% block page_styles %}
+
+
+
+<style>
+
+/* =====================================================
+   ADYAPRANA.COM
+   Homepage Design
+   Liquid Glass | Responsive | December 2026
+   ===================================================== */
+
+
+/* =====================================================
+   01. HERO SECTION
+   ===================================================== */
+
+body #site-main > #home.hero-section {
+
+    --hero-photo-size: 290px;
+    --hero-column-size: 320px;
+    --hero-title-size: clamp(38px, 4.8vw, 62px);
+    --hero-subtitle-size: clamp(17px, 1.8vw, 22px);
+    --hero-description-size: 16px;
+    --hero-button-size: 14px;
+
+    --hero-top-padding: 110px;
+    --hero-bottom-padding: 60px;
+
+    --hero-column-gap: 48px;
+    --hero-row-gap: 14px;
+
+    display: flex;
+    align-items: center;
+
+    min-height: min(580px, 88svh) !important;
+    height: auto !important;
+
+    padding:
+        var(--hero-top-padding)
+        0
+        var(--hero-bottom-padding) !important;
+}
+
+
+/* Hero container */
+
+body #site-main #home .hero-container {
+    width: 100%;
+    max-width: 1240px;
+
+    min-height: 0;
+    height: auto;
+
+    margin: 0 auto;
+    padding-inline: 32px;
+}
+
+
+/* Horizontal hero layout */
+
+body #site-main #home .hero-content {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        var(--hero-column-size);
+
+    grid-template-areas:
+        "title photo"
+        "subtitle photo"
+        "description photo"
+        "buttons photo";
+
+    align-items: center;
+    align-content: center;
+
+    column-gap: var(--hero-column-gap);
+    row-gap: var(--hero-row-gap);
+
+    width: 100%;
+    max-width: none;
+
+    min-height: 0 !important;
+    height: auto !important;
+
+    margin: 0;
+    padding: 0;
+
+    text-align: left;
+}
+
+
+/* Name */
+
+body #site-main #home .hero-title {
+    grid-area: title;
+
+    margin: 0 !important;
+
+    font-size: var(--hero-title-size) !important;
+    font-weight: 750;
+
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+
+    text-align: inherit;
+}
+
+
+/* Professional title */
+
+body #site-main #home .hero-subtitle {
+    grid-area: subtitle;
+
+    max-width: none;
+    margin: 0 !important;
+
+    font-size: var(--hero-subtitle-size) !important;
+    font-weight: 500;
+
+    line-height: 1.5;
+    text-align: inherit;
+}
+
+
+/* Hero introduction */
+
+body #site-main #home .hero-description {
+    grid-area: description;
+
+    max-width: 700px;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--text-secondary);
+
+    font-size: var(--hero-description-size);
+    font-weight: 400;
+    line-height: 1.75;
+
+    text-align: inherit;
+}
+
+
+/* =====================================================
+   02. HERO PROFILE PHOTOGRAPH
+   ===================================================== */
+
+body #site-main #home .hero-image {
+    grid-area: photo;
+
+    position: relative;
+    align-self: center;
+
+    width: var(--hero-photo-size) !important;
+    height: auto !important;
+
+    max-width: 100%;
+    aspect-ratio: 0.9;
+
+    margin: 0 auto !important;
+    padding: 6px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background-color: var(--glass-bg-strong);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 24px !important;
+
+    box-shadow: var(--glass-shadow);
+}
+
+body #site-main #home .profile-img {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: 100%;
+    margin: 0;
+
+    object-fit: contain !important;
+    object-position: center;
+
+    border-radius: 18px !important;
+}
+
+/* Old circular frame is not needed */
+
+body #site-main #home .profile-ring {
+    display: none;
+}
+
+
+/* =====================================================
+   03. HERO ACTION BUTTONS
+   ===================================================== */
+
+body #site-main #home .hero-buttons {
+    grid-area: buttons;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 9px;
+
+    margin: 8px 0 0 !important;
+}
+
+body #site-main #home .hero-buttons .btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    min-height: 44px;
+
+    padding: 10px 18px;
+
+    font-size: var(--hero-button-size);
+    font-weight: 600;
+    line-height: 1.4;
+
+    gap: 7px;
+}
+
+body #site-main #home .hero-buttons svg {
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   04. ABOUT ME SECTION
+   ===================================================== */
+
+body #site-main > #about.about-section {
+
+    --about-card-padding: 20px;
+    --about-body-size: 14.5px;
+    --about-heading-size: 21px;
+    --about-skill-heading: 13px;
+    --about-tag-size: 12px;
+
+    padding: 38px 0 !important;
+}
+
+body #site-main #about > .container {
+    width: 100%;
+    max-width: 1240px;
+
+    margin-inline: auto;
+}
+
+body #site-main #about .section-title {
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.2;
+
+    margin-bottom: 8px;
+}
+
+body #site-main #about .section-subtitle {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Two-column layout */
+
+body #site-main #about .about-content {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.15fr);
+
+    grid-template-areas:
+        "journey skills";
+
+    align-items: stretch;
+
+    gap: 16px;
+
+    width: 100%;
+}
+
+body #site-main #about .about-text {
+    display: contents;
+}
+
+
+/* =====================================================
+   05. SHARED ABOUT GLASS CARDS
+   ===================================================== */
+
+body #site-main #about .about-card,
+body #site-main #about .tech-stack {
+    min-width: 0;
+
+    margin: 0 !important;
+    padding: var(--about-card-padding);
+
+    background-color: var(--bg-secondary);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight-soft),
+        var(--shadow-sm);
+}
+
+body #site-main #about .about-card h3,
+body #site-main #about .tech-stack > h4 {
+    margin: 0 0 14px;
+
+    color: var(--text-primary);
+
+    font-size: var(--about-heading-size);
+    font-weight: 650;
+    line-height: 1.3;
+
+    letter-spacing: -0.025em;
+}
+
+
+/* =====================================================
+   06. MY JOURNEY
+   ===================================================== */
+
+body #site-main #about .about-card {
+    grid-area: journey;
+
+    display: flex;
+    flex-direction: column;
+}
+
+body #site-main #about .about-card p {
+    margin: 0 0 13px;
+
+    color: var(--text-secondary);
+
+    font-size: var(--about-body-size);
+    line-height: 1.75;
+
+    text-align: left;
+}
+
+
+/* Experience and project statistics */
+
+body #site-main #about .stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+body #site-main #about .stat-item {
+    min-width: 0;
+
+    padding: 12px;
+
+    border-radius: 12px;
+}
+
+body #site-main #about .stat-number {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+body #site-main #about .stat-label {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   07. TECHNICAL SKILLS
+   ===================================================== */
+
+body #site-main #about .tech-stack {
+    grid-area: skills;
+}
+
+body #site-main #about .profile-skills-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+
+    margin: 0;
+}
+
+
+/* Technical skill category */
+
+body #site-main #about .profile-skill-group {
+    min-width: 0;
+
+    padding: 11px;
+
+    background-color: var(--glass-bg);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight-soft);
+}
+
+
+/* Last skill group occupies available width */
+
+body #site-main #about
+.profile-skill-group:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+
+/* Category headings */
+
+body #site-main #about .profile-skill-group h5 {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    margin: 0 0 8px;
+
+    color: var(--text-primary);
+
+    font-size: var(--about-skill-heading);
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-align: left;
+}
+
+body #site-main #about .profile-skill-group h5 i {
+    color: var(--link-color);
+    flex-shrink: 0;
+}
+
+
+/* Technology tags */
+
+body #site-main #about .profile-skill-group .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 5px;
+    margin: 0;
+}
+
+body #site-main #about .profile-skill-group .tech-tag {
+    padding: 4px 8px;
+
+    font-size: var(--about-tag-size);
+    line-height: 1.5;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   FEATURED PROJECTS — HORIZONTAL SHOWCASE
+   ===================================================== */
+
+body #site-main > #projects.projects-section {
+    padding: 42px 0;
+
+    background-color: var(--bg-secondary);
+}
+
+#projects > .container {
+    width: 100%;
+    max-width: 1240px;
+
+    margin-inline: auto;
+}
+
+#projects .section-title {
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.2;
+
+    margin-bottom: 8px;
+}
+
+#projects .section-subtitle {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   PROJECT LIST
+   ===================================================== */
+
+.project-showcase-list {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 14px;
+}
+
+
+/* =====================================================
+   FULLY CLICKABLE PROJECT CARD
+   ===================================================== */
+
+.project-showcase-card {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 29%)
+        minmax(0, 1fr)
+        76px;
+
+    align-items: center;
+
+    gap: 20px;
+    padding: 9px;
+
+    min-width: 0;
+
+    color: var(--text-primary);
+    text-decoration: none;
+
+    background-color: var(--glass-bg);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 19px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight-soft),
+        0 4px 12px rgba(0, 0, 0, 0.10);
+
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        background-color 200ms ease;
+
+    cursor: pointer;
+}
+
+.project-showcase-card:visited {
+    color: var(--text-primary);
+}
+
+.project-showcase-card:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 4px;
+}
+
+@media (hover: hover) {
+
+    .project-showcase-card:hover {
+        color: var(--text-primary);
+
+        border-color: var(--glass-border-bright);
+
+        box-shadow:
+            inset 0 1px 1px var(--glass-highlight),
+            0 6px 16px rgba(0, 0, 0, 0.16);
+    }
+}
+
+
+/* =====================================================
+   PROJECT IMAGE
+   ===================================================== */
+
+.showcase-image {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    aspect-ratio: 16 / 10;
+    max-height: 205px;
+
+    overflow: hidden;
+
+    background-color: var(--bg-primary);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+}
+
+body #projects .showcase-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    margin: 0;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* =====================================================
+   PROJECT INFORMATION
+   ===================================================== */
+
+.showcase-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 10px;
+    padding: 9px 0;
+}
+
+.showcase-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+body #projects .showcase-title {
+    flex: 1 1 210px;
+
+    min-width: 0;
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 650;
+
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+body #projects .showcase-summary {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+
+/* =====================================================
+   PROJECT STATUS
+   ===================================================== */
+
+.showcase-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+    padding: 5px 10px;
+
+    color: var(--link-color);
+    background-color: rgba(59, 130, 246, 0.08);
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    border: 1px solid rgba(59, 130, 246, 0.18);
+    border-radius: 999px;
+
+    white-space: nowrap;
+}
+
+.showcase-status-dot {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    background: currentColor;
+    border-radius: 50%;
+}
+
+
+/* Live */
+
+.showcase-status.status-live {
+    color: var(--status-green, #4ade80);
+
+    background-color: rgba(34, 197, 94, 0.08);
+    border-color: rgba(34, 197, 94, 0.18);
+}
+
+
+/* Completed */
+
+.showcase-status.status-completed {
+    color: var(--purple-text, #c4b5fd);
+
+    background-color: rgba(139, 92, 246, 0.08);
+    border-color: rgba(139, 92, 246, 0.20);
+}
+
+
+/* In Progress */
+
+.showcase-status.status-in-progress {
+    color: #fbbf24;
+
+    background-color: rgba(245, 158, 11, 0.08);
+    border-color: rgba(245, 158, 11, 0.20);
+}
+
+
+/* Light-theme status contrast */
+
+[data-theme="light"] .showcase-status.status-in-progress {
+    color: #92400e;
+}
+
+[data-theme="light"] .showcase-status.status-completed {
+    color: #6d28d9;
+}
+
+[data-theme="light"] .showcase-status.status-live {
+    color: #166534;
+}
+
+
+/* =====================================================
+   PROJECT METADATA
+   ===================================================== */
+
+.showcase-meta {
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 6px 16px;
+}
+
+.showcase-meta span {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.showcase-meta i {
+    color: var(--link-color);
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   TECHNOLOGY TAGS
+   ===================================================== */
+
+.showcase-tech {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.showcase-tech-tag,
+.showcase-tech-more {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 9px;
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    color: var(--text-primary);
+
+    background-color: var(--glass-bg);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+
+    overflow-wrap: anywhere;
+}
+
+.showcase-tech-more {
+    color: var(--link-color);
+}
+
+
+/* =====================================================
+   VIEW PROJECT ARROW
+   ===================================================== */
+
+.showcase-navigation {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding-right: 6px;
+}
+
+.showcase-arrow {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    color: var(--link-color);
+
+    font-size: 15px;
+
+    background-color: var(--glass-bg);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 50%;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight-soft),
+        0 3px 8px rgba(0, 0, 0, 0.10);
+
+    transition:
+        transform 180ms ease,
+        color 180ms ease;
+}
+
+.showcase-view-label {
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+@media (hover: hover) {
+
+    .project-showcase-card:hover .showcase-arrow {
+        transform: translateX(3px);
+
+        color: var(--text-primary);
+    }
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 1000px) {
+
+    .project-showcase-card {
+        grid-template-columns:
+            minmax(0, 30%)
+            minmax(0, 1fr)
+            44px;
+
+        gap: 14px;
+    }
+
+    body #projects .showcase-title {
+        font-size: 17px;
+    }
+
+    body #projects .showcase-summary {
+        font-size: 13px;
+    }
+
+    .showcase-arrow {
+        width: 36px;
+        height: 36px;
+
+        font-size: 13px;
+    }
+
+    .showcase-view-label {
+        display: none;
+    }
+
+    .showcase-navigation {
+        padding-right: 2px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    body #site-main > #projects.projects-section {
+        padding: 28px 0;
+    }
+
+    .project-showcase-list {
+        gap: 12px;
+    }
+
+    .project-showcase-card {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 10px;
+        padding: 7px;
+
+        border-radius: 16px;
+    }
+
+    .showcase-image {
+        aspect-ratio: 16 / 9;
+
+        max-height: 220px;
+
+        border-radius: 10px;
+    }
+
+    .showcase-content {
+        gap: 9px;
+
+        padding: 6px 7px;
+    }
+
+    body #projects .showcase-title {
+        flex-basis: 170px;
+
+        font-size: 16px;
+    }
+
+    body #projects .showcase-summary {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .showcase-status {
+        font-size: 10px;
+    }
+
+    .showcase-meta {
+        gap: 6px 12px;
+    }
+
+    .showcase-tech-tag,
+    .showcase-tech-more {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+
+    .showcase-navigation {
+        flex-direction: row-reverse;
+
+        justify-content: space-between;
+
+        padding: 8px 7px 3px;
+
+        border-top: 1px solid var(--glass-border);
+    }
+
+    .showcase-arrow {
+        width: 32px;
+        height: 32px;
+    }
+
+    .showcase-view-label {
+        display: block;
+
+        color: var(--link-color);
+
+        font-size: 12px;
+        font-weight: 600;
+    }
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-showcase-card,
+    .showcase-arrow {
+        transition: none;
+    }
+
+    .project-showcase-card:hover .showcase-arrow {
+        transform: none;
+    }
+}
+
+
+/* =====================================================
+   08. PROFESSIONAL NETWORK & CONTACT
+   ===================================================== */
+
+body #site-main > .professional-contact-section {
+    padding: 32px 0;
+
+    background: var(--bg-primary);
+}
+
+
+/* Shared glass panel */
+
+.professional-contact-section .connection-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 0;
+    padding: 8px;
+
+    background-color: var(--glass-bg-strong);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 24px;
+
+    box-shadow: var(--glass-shadow);
+}
+
+
+/* Individual columns */
+
+.professional-contact-section .connection-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+
+    gap: 14px;
+    padding: 20px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.professional-contact-section
+.connection-card + .connection-card {
+    border-left: 1px solid var(--glass-border);
+}
+
+.professional-contact-section .connection-card h2 {
+    margin: 0 0 4px;
+
+    font-size: 1.2rem;
+    font-weight: 650;
+    line-height: 1.3;
+
+    letter-spacing: -0.035em;
+}
+
+
+/* =====================================================
+   09. PROFESSIONAL NETWORK LINKS
+   ===================================================== */
+
+.professional-contact-section .network-links {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+    width: 100%;
+}
+
+.professional-contact-section .network-profile {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 56px;
+
+    gap: 12px;
+    padding: 9px;
+
+    color: var(--text-primary);
+    text-decoration: none;
+
+    border: 1px solid transparent;
+    border-radius: 14px;
+
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease;
+}
+
+.professional-contact-section .network-profile:hover {
+    background: var(--glass-highlight-soft);
+    border-color: var(--glass-border);
+}
+
+
+/* Network and contact icons */
+
+.professional-contact-section .connection-icon {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    color: var(--link-color);
+    font-size: 1rem;
+
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight);
+}
+
+.professional-contact-section .linkedin-mark {
+    background-color: #0077b5;
+    color: #ffffff;
+}
+
+.professional-contact-section .github-mark {
+    background-color: #1f2937;
+    color: #ffffff;
+}
+
+.professional-contact-section .leetcode-mark {
+    background-color: rgba(245, 158, 11, 0.10);
+    border-color: rgba(245, 158, 11, 0.20);
+
+    color: var(--text-primary);
+}
+
+
+/* Network text */
+
+.professional-contact-section .network-text {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 2px;
+}
+
+.professional-contact-section .network-text strong {
+    color: var(--text-primary);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.professional-contact-section .network-text span {
+    color: var(--text-secondary);
+
+    font-size: 0.78rem;
+}
+
+.professional-contact-section .network-arrow {
+    color: var(--link-color);
+
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+
+/* View Resume button */
+
+.professional-contact-section .connection-card .btn {
+    width: 100%;
+    min-height: 44px;
+
+    margin-top: auto;
+
+    font-size: 0.82rem;
+}
+
+
+/* =====================================================
+   10. GET IN TOUCH
+   ===================================================== */
+
+.professional-contact-section .connection-details {
+    display: grid;
+
+    gap: 14px;
+    width: 100%;
+}
+
+.professional-contact-section .connection-detail {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    min-height: 44px;
+}
+
+.professional-contact-section
+.connection-detail .connection-icon {
+    width: 36px;
+    height: 36px;
+
+    border-radius: 11px;
+
+    font-size: 0.9rem;
+}
+
+.professional-contact-section .connection-detail-text {
+    min-width: 0;
+}
+
+.professional-contact-section
+.connection-detail-text strong {
+    display: block;
+
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.professional-contact-section
+.connection-detail-text span,
+.professional-contact-section
+.connection-detail-text a {
+    display: block;
+
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+
+    overflow-wrap: anywhere;
+}
+
+.professional-contact-section
+.connection-detail-text a:hover {
+    color: var(--link-color);
+}
+
+.professional-contact-section #contact,
+.professional-contact-section #linkedin {
+    scroll-margin-top: 12px;
+}
+
+
+/* =====================================================
+   11. TABLET RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 1100px) {
+
+    body #site-main > #home.hero-section {
+
+        --hero-photo-size: 250px;
+        --hero-column-size: 270px;
+
+        --hero-title-size: 48px;
+        --hero-subtitle-size: 19px;
+        --hero-description-size: 15px;
+        --hero-button-size: 13px;
+
+        --hero-top-padding: 100px;
+        --hero-bottom-padding: 45px;
+
+        --hero-column-gap: 28px;
+
+        min-height: min(520px, 88svh) !important;
+    }
+
+    body #site-main > #about.about-section {
+
+        --about-card-padding: 17px;
+        --about-body-size: 14px;
+        --about-heading-size: 20px;
+        --about-skill-heading: 12px;
+        --about-tag-size: 11px;
+    }
+
+    body #site-main #about .about-content {
+        gap: 14px;
+    }
+}
+
+
+/* =====================================================
+   12. MOBILE RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+    body #site-main > #home.hero-section {
+
+        --hero-photo-size: 185px;
+        --hero-title-size: 35px;
+        --hero-subtitle-size: 16px;
+        --hero-description-size: 14px;
+        --hero-button-size: 13px;
+
+        --hero-top-padding: 98px;
+        --hero-bottom-padding: 34px;
+
+        --hero-row-gap: 12px;
+
+        min-height: 0 !important;
+    }
+
+    body #site-main #home .hero-container {
+        padding-inline: 18px;
+    }
+
+    body #site-main #home .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "photo"
+            "title"
+            "subtitle"
+            "description"
+            "buttons";
+
+        justify-items: center;
+
+        text-align: center;
+    }
+
+    body #site-main #home .hero-image {
+        border-radius: 20px !important;
+    }
+
+    body #site-main #home .profile-img {
+        border-radius: 14px !important;
+    }
+
+    body #site-main #home .hero-description {
+        max-width: 500px;
+    }
+
+    body #site-main #home .hero-buttons {
+        justify-content: center;
+    }
+
+    body #site-main #home .hero-buttons .btn {
+        padding: 9px 14px;
+    }
+
+
+    /* About Me */
+
+    body #site-main > #about.about-section {
+
+        --about-card-padding: 16px;
+        --about-body-size: 14px;
+        --about-heading-size: 20px;
+
+        padding: 28px 0 !important;
+    }
+
+    body #site-main #about .about-content {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "journey"
+            "skills";
+
+        gap: 12px;
+    }
+
+    body #site-main #about .profile-skill-group {
+        padding: 10px;
+    }
+
+
+    /* Professional Network & Contact */
+
+    body #site-main > .professional-contact-section {
+        padding: 24px 0;
+    }
+
+    .professional-contact-section .connection-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        padding: 6px;
+        border-radius: 20px;
+    }
+
+    .professional-contact-section .connection-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .professional-contact-section
+    .connection-card + .connection-card {
+        border-left: none;
+        border-top: 1px solid var(--glass-border);
+    }
+
+    .professional-contact-section .connection-card h2 {
+        font-size: 1.15rem;
+    }
+}
+
+
+/* =====================================================
+   13. SMALL SMARTPHONES
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+    body #site-main > #home.hero-section {
+        --hero-photo-size: 170px;
+        --hero-title-size: 30px;
+    }
+
+    body #site-main #home .hero-buttons {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        width: 100%;
+        max-width: 360px;
+    }
+
+    body #site-main #home .hero-buttons .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+
+    body #site-main #about .profile-skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* =====================================================
+   14. ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .professional-contact-section .network-profile {
+        transition: none;
+    }
+}
+
+/* END OF HOMEPAGE STYLES */
+
+</style>
+
+
+
+{% endblock %}
+
 {% block content %}
-<!-- Hero Section -->
+
+<!-- ==========================================
+     HERO
+     ========================================== -->
+
+
 <section id="home" class="hero-section">
-    <div class="hero-background">
-        <div class="blob blob-1"></div>
+
+    <div class="hero-background" aria-hidden="true">
+        <div class="blob blob-1"></div> 
         <div class="blob blob-2"></div>
         <div class="blob blob-3"></div>
     </div>
-    
+
     <div class="hero-container">
-        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
-            <div class="hero-image" data-aos="zoom-in" data-aos-delay="200">
-            <img src="{{ url_for('static', filename='images/hero-profile.jpg') }}" alt="Profile" class="profile-img">
-                <div class="profile-ring"></div>
+
+        <div class="hero-content">
+
+            <div class="hero-image">
+
+                <picture style="display: contents;">
+                    <source type="image/webp"
+                            srcset="{{ url_for('static', filename='images/profile-home.webp') }}">
+                    <img
+                        src="{{ url_for('static', filename='images/profile.png') }}"
+                        alt="Adyaprana Pradhan"
+                        class="profile-img"
+                        loading="eager"
+                        fetchpriority="high">
+                </picture>
+
+                <div class="profile-ring"
+                     aria-hidden="true"></div>
+
             </div>
-            
-            <h1 class="hero-title" data-aos="fade-up" data-aos-delay="400">Adyaprana Pradhan</h1>
-            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="600">
-                Full-Stack Developer | AI/ML Enthusiast | DevOps Learner
-            </p>
-            
-            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="800">
-                <a href="#projects" class="btn btn-primary">
-                    <i class="fas fa-folder-open"></i>
-                    View Portfolio
+
+            <h1 class="hero-title">
+                Adyaprana Pradhan
+            </h1>
+
+            <p class="hero-subtitle">
+    Software Developer | Python Backend Engineering
+</p>
+
+<p class="hero-description">
+    Building reliable backend systems, REST APIs and scalable
+    web applications with Python, modern databases and cloud
+    technologies. Passionate about problem-solving and creating
+    meaningful software solutions.
+</p>
+
+<div class="hero-buttons">
+
+                <a href="#projects"
+                   class="btn btn-primary">
+
+                    <i class="fas fa-folder-open"
+                       aria-hidden="true"></i>
+
+                    View Projects
+
                 </a>
-                <a href="https://www.linkedin.com/in/adyaprana21/" target="_blank" class="btn btn-outline">
-                    <i class="fab fa-linkedin"></i>
-                    Connect on LinkedIn
+
+                <a href="https://www.linkedin.com/in/adyaprana21/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-outline">
+
+                    <i class="fab fa-linkedin"
+                       aria-hidden="true"></i>
+
+                    LinkedIn
+
                 </a>
-                <a href="https://github.com/Adyaprana" target="_blank" class="btn btn-outline">
-                    <i class="fab fa-github"></i>
-                    Explore GitHub
+
+                <a href="https://github.com/Adyaprana"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-outline">
+
+                    <i class="fab fa-github"
+                       aria-hidden="true"></i>
+
+                    GitHub
+
                 </a>
+
+                <a href="https://leetcode.com/u/Adyaprana/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-outline"
+                   title="LeetCode">
+
+                    <svg viewBox="0 0 24 24"
+                         width="17"
+                         height="17"
+                         fill="none"
+                         aria-hidden="true">
+
+                        <path d="M13.5 3.5L5.7 11.3
+                                 Q3 14 5.7 16.7L9 20
+                                 Q11.7 22.7 14.4 20L18 16.4"
+                              stroke="currentColor"
+                              stroke-width="2.3"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+
+                        <path d="M9 8L13 4L18 9"
+                              stroke="#f59e0b"
+                              stroke-width="2.3"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+
+                        <path d="M10 14H21"
+                              stroke="currentColor"
+                              stroke-width="2.3"
+                              stroke-linecap="round"/>
+
+                    </svg>
+
+                    LeetCode
+
+                </a>
+
             </div>
+
         </div>
+
     </div>
+
 </section>
 
-<!-- About Section -->
+<!-- ==========================================
+     ABOUT & TECHNOLOGY
+     ========================================== -->
+
+
 <section id="about" class="about-section">
+
     <div class="container">
-        <div class="section-header" data-aos="fade-up">
-            <h2 class="section-title">About Me</h2>
+
+        <div class="section-header">
+
+            <h2 class="section-title">
+                About Me
+            </h2>
+
             <p class="section-subtitle">
-                Passionate developer with expertise in full-stack development, AI/ML, and DevOps practices
+                Backend Engineering, Full-Stack Development
+                &amp; Problem Solving.
             </p>
+
         </div>
-        
+
         <div class="about-content">
-            <div class="about-text" data-aos="fade-right">
+
+            <div class="about-text">
+
                 <div class="about-card">
+
                     <h3>My Journey</h3>
+
                     <p>
-                        I'm a passionate full-stack developer with a strong foundation in modern web technologies and a
-                        growing expertise in AI/ML and DevOps. My journey began with curiosity about how things work behind
-                        the scenes, and it has evolved into a deep love for creating innovative solutions that make a
-                        difference.
+                        I am a Software Developer with 4+ years
+                        of continuous learning and hands-on
+                        software development, focused on Python
+                        backend engineering, REST APIs, database
+                        systems and full-stack applications.
                     </p>
-                    
+
+                    <p>
+                        My experience includes a Python Developer
+                        internship, freelance and community web
+                        development, AI-powered applications and
+                        end-to-end software projects. I work with
+                        Python, FastAPI, Flask, PostgreSQL and
+                        modern web technologies to transform
+                        ideas into practical solutions.
+                    </p>
+
+                    <p>
+                        I am passionate about building reliable,
+                        maintainable and scalable backend systems.
+                        I actively strengthen my problem-solving
+                        skills through LeetCode, hands-on API
+                        development, system design, cloud computing
+                        and DevOps practices.
+                    </p>
+
                     <div class="stats-grid">
+
                         <div class="stat-item">
-                            <div class="stat-number">3+</div>
-                            <div class="stat-label">Years Experience</div>
+
+                            <div class="stat-number">
+                                4+
+                            </div>
+
+                            <div class="stat-label">
+                                Years Learning &amp; Building
+                            </div>
+
                         </div>
+
                         <div class="stat-item">
-                            <div class="stat-number">8+</div>
-                            <div class="stat-label">Projects Completed</div>
+
+                            <div class="stat-number">
+                                {{ projects | length }}
+                            </div>
+
+                            <div class="stat-label">
+                                Featured Projects
+                            </div>
+
                         </div>
+
                     </div>
+
                 </div>
-                
+
                 <div class="tech-stack">
-                    <h4>Tech Stack</h4>
-                    <div class="tech-tags">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Next.js</span>
-                        <span class="tech-tag">TypeScript</span>
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">Docker</span>
-                        <span class="tech-tag">AWS</span>
-                        <span class="tech-tag">MongoDB</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">TensorFlow</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="about-image" data-aos="fade-left">
-                <div class="image-wrapper">
-                    <img src="{{ url_for('static', filename='images/profile.png') }}" alt="About me">
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 
-<!-- Projects Section -->
-<section id="projects" class="projects-section">
-    <div class="container">
-        <div class="section-header" data-aos="fade-up">
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-subtitle">A showcase of my recent work and technical expertise</p>
-        </div>
-        
-        <div class="projects-grid">
-            {% for project in projects %}
-            <div class="project-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
-                <div class="project-image">
-                    <img src="{{ url_for('static', filename=project.image) }}" alt="{{ project.title }} Main Image" class="img-fluid"/>
-                    <div class="project-overlay">
-                        <a href="{{ url_for('project_detail', project_id=project.id) }}" class="btn btn-primary">
-                            <i class="fas fa-eye"></i>
-                            View Details
-                        </a>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <div class="project-header">
-                        <h3 class="project-title">{{ project.title }}</h3>
-                        <span class="project-status status-{{ project.status.lower() }}">{{ project.status }}</span>
-                    </div>
-                    <p class="project-summary">{{ project.summary }}</p>
-                    
-                    <!-- Project Stats -->
-                    <div class="project-stats">
-                        <div class="project-stat">
-                            <i class="fas fa-calendar"></i>
-                            <span>{{ project.timeline.split(',')[0] }}</span>
+                    <h4>Technical Skills</h4>
+
+                    {% set skill_groups = [
+
+                        (
+                            "Programming Languages",
+                            "fas fa-code",
+                            ["Python", "JavaScript",
+                             "TypeScript", "SQL", "Java"]
+                        ),
+
+                        (
+                            "Backend & API Development",
+                            "fas fa-server",
+                            ["FastAPI", "Flask", "Django",
+                             "REST APIs", "Pydantic"]
+                        ),
+
+                        (
+                            "Databases & ORM",
+                            "fas fa-database",
+                            ["PostgreSQL", "SQLite",
+                             "SQLAlchemy"]
+                        ),
+
+                        (
+                            "Frontend Development",
+                            "fas fa-laptop-code",
+                            ["HTML5", "CSS3", "React",
+                             "Next.js", "Tailwind CSS",
+                             "Jinja2"]
+                        ),
+
+                        (
+                            "DevOps & Cloud",
+                            "fas fa-cloud",
+                            ["Git", "GitHub", "Docker",
+                             "Azure Fundamentals",
+                             "AWS - Learning"]
+                        ),
+
+                        (
+                            "Problem Solving & Architecture",
+                            "fas fa-project-diagram",
+                            ["DSA", "OOP", "LeetCode",
+                             "Layered Architecture",
+                             "System Design - Learning"]
+                        ),
+
+                        (
+                            "AI & Integrations",
+                            "fas fa-brain",
+                            ["Mistral API", "NLP",
+                             "Streamlit", "OCR",
+                             "Prompt Engineering"]
+                        )
+
+                    ] %}
+
+                    <div class="profile-skills-grid">
+
+                        {% for heading, icon, skills in skill_groups %}
+
+                        <div class="profile-skill-group">
+
+                            <h5>
+
+                                <i class="{{ icon }}"
+                                   aria-hidden="true"></i>
+
+                                {{ heading }}
+
+                            </h5>
+
+                            <div class="tech-tags">
+
+                                {% for skill in skills %}
+
+                                <span class="tech-tag">
+                                    {{ skill }}
+                                </span>
+
+                                {% endfor %}
+
+                            </div>
+
                         </div>
-                        
-                     <div class="project-stat">
-                            <i class="fas fa-tag"></i>
-                            <span>{{ project.category }}</span>
-                        </div>
-                    </div>
-                    
-                    <div class="project-tech">
-                        {% for tech in project.tech_stack[:4] %}
-                        <span class="tech-tag">{{ tech }}</span>
+
                         {% endfor %}
-                        {% if project.tech_stack|length > 4 %}
-                        <span class="tech-tag-more">+{{ project.tech_stack|length - 4 }} more</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     FEATURED PROJECTS
+     ========================================== -->
+
+
+<section id="projects" class="projects-section">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 class="section-title">
+                Featured Projects
+            </h2>
+
+            <p class="section-subtitle">
+                A showcase of my recent work and technical expertise.
+            </p>
+
+        </div>
+
+
+        <!-- Horizontal project listing -->
+
+        <div class="project-showcase-list">
+
+            {% for project in projects | sort(attribute='id', reverse=true) %}
+
+            <a href="{{ url_for('project_detail', project_id=project.id) }}"
+               class="project-showcase-card"
+               aria-label="View {{ project.title }} project details">
+
+
+                <!-- Project cover image -->
+
+                <div class="showcase-image">
+
+                    <picture style="display: contents;">
+                        {# New projects without generated previews keep their original image. #}
+                        {% if project.image in [
+                            'images/project1.png', 'images/project2.png',
+                            'images/project3.png', 'images/project4.png',
+                            'images/project5.png', 'images/project6.png',
+                            'images/project7.png', 'images/project8.png'
+                        ] %}
+                        <source type="image/webp"
+                                srcset="{{ url_for('static', filename=project.image[:-4] ~ '-home.webp') }}">
                         {% endif %}
-                    </div>
-                    
-                    <!-- Project Actions -->
-                    <div class="project-actions">
-                        <a href="{{ url_for('project_detail', project_id=project.id) }}" class="btn btn-primary btn-sm">
-                            <i class="fas fa-info-circle"></i>
-                            Full Details
-                        </a>
-                        <a href="{{ project.live_url }}" target="_blank" class="btn btn-outline btn-sm">
-                            <i class="fas fa-external-link-alt"></i>
-                            Live Demo
-                        </a>
-                        <a href="{{ project.github_url }}" target="_blank" class="btn btn-outline btn-sm">
-                            <i class="fab fa-github"></i>
-                            Code
-                        </a>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-        
-        <!-- View All Projects Button -->
-        <div class="projects-cta" data-aos="fade-up">
-            <a href="{{ url_for('blog') }}" class="btn btn-outline">
-                <i class="fas fa-blog"></i>
-                Read My Blog
-            </a>
-            <a href="{{ url_for('social') }}" class="btn btn-outline">
-                <i class="fas fa-share-alt"></i>
-                Follow My Journey
-            </a>
-        </div>
-    </div>
-</section>
+                        <img
+                            src="{{ url_for('static', filename=project.image) }}"
+                            alt="{{ project.title }} preview"
+                            loading="lazy"
+                            decoding="async"
+                            fetchpriority="low">
+                    </picture>
 
-<!-- Education Section -->
-<section id="education" class="education-section">
-    <div class="container">
-        <div class="section-header" data-aos="fade-up">
-            <h2 class="section-title">Education</h2>
-            <p class="section-subtitle">My academic journey and continuous learning path</p>
-        </div>
-        
-        <div class="timeline">
-            <div class="timeline-line"></div>
-            {% for edu in education %}
-            <div class="timeline-item" data-aos="fade-{{ 'right' if loop.index0 % 2 == 0 else 'left' }}" data-aos-delay="{{ loop.index0 * 200 }}">
-                <div class="timeline-content">
-                    <div class="education-card">
-                        <div class="education-header">
-                            <img src="{{ edu.logo }}" alt="{{ edu.institution }}" class="education-logo">
-                            <div class="education-info">
-                                <h3 class="education-institution">{{ edu.institution }}</h3>
-                                <p class="education-period">{{ edu.period }}</p>
-                            </div>
-                        </div>
-                        <h4 class="education-degree">{{ edu.degree }}</h4>
-                        <p class="education-description">{{ edu.description }}</p>
-                    </div>
                 </div>
-                <div class="timeline-dot"></div>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-</section>
 
-<!-- GitHub Section -->
-<section id="github" class="github-section">
-    <div class="container">
-        <div class="section-header" data-aos="fade-up">
-            <h2 class="section-title">GitHub Activity</h2>
-            <p class="section-subtitle">My open source contributions and coding activity</p>
-        </div>
-        
-        <div class="github-stats">
-            <div class="stat-card" data-aos="fade-up" data-aos-delay="0">
-                <div class="stat-icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="stat-number">{{ github_stats.repositories }}</div>
-                <div class="stat-label">Repositories</div>
-            </div>
-            <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="stat-icon">
-                    <i class="fas fa-star"></i>
-                </div>
-                <div class="stat-number">{{ github_stats.stars }}</div>
-                <div class="stat-label">Stars Earned</div>
-            </div>
-            <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="stat-icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <div class="stat-number">{{ github_stats.followers }}</div>
-                <div class="stat-label">Followers</div>
-            </div>
-            <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="stat-icon">
-                    <i class="fas fa-code-branch"></i>
-                </div>
-                <div class="stat-number">{{ github_stats.contributions }}</div>
-                <div class="stat-label">Contributions</div>
-            </div>
-        </div>
-        
-        <div class="github-cta" data-aos="fade-up" data-aos-delay="400">
-            <a href="https://github.com/Adyaprana" target="_blank" class="btn btn-dark">
-                <i class="fab fa-github"></i>
-                Follow on GitHub
-            </a>
-        </div>
-    </div>
-</section>
 
-<!-- LinkedIn Section -->
-<section id="linkedin" class="linkedin-section">
-    <div class="container">
-        <div class="section-header" data-aos="fade-up">
-            <h2 class="section-title">Professional Network</h2>
-            <p class="section-subtitle">Connect with me on LinkedIn for professional opportunities</p>
-        </div>
-        
-        <div class="linkedin-content">
-            <div class="linkedin-info" data-aos="fade-right">
-                <div class="linkedin-card">
-                    <div class="linkedin-header">
-                        <div class="linkedin-icon">
-                            <i class="fab fa-linkedin"></i>
-                        </div>
-                        <div>
-                            <h3>LinkedIn Profile</h3>
-                            <p class="connection-count">500+ Connections</p>
-                        </div>
-                    </div>
-                    
-                    <div class="linkedin-stats">
-                        <div class="linkedin-stat">
-                            <span class="stat-label">Certifications</span>
-                            <span class="stat-value">8</span>
-                        </div>
-                        <div class="linkedin-stat">
-                            <span class="stat-label">Recommendations</span>
-                            <span class="stat-value">12</span>
-                        </div>
-                        <div class="linkedin-stat">
-                            <span class="stat-label">Posts Published</span>
-                            <span class="stat-value">25</span>
-                        </div>
-                    </div>
-                    
-                    <div class="linkedin-buttons">
-                        <a href="https://linkedin.com/in/adyaprana21" target="_blank" class="btn btn-linkedin">
-                            <i class="fab fa-linkedin"></i>
-                            Connect
-                        <a href="{{ url_for('static', filename='images/Adyaprana-pradhan-Resume.pdf') }}"  class="btn btn-outline"  download="Adyaprana-pradhan-Resume.pdf">
-                            <i class="fas fa-download"></i>
-                            Download Resume
-                        </a>
+                <!-- Project information -->
 
-                    </div>
-                </div>
-            </div>
-            
-            <div class="endorsements" data-aos="fade-left">
-                <h3>Recent Endorsements</h3>
-                <div class="endorsement-list">
-                    <div class="endorsement-item">
-                        <p class="endorsement-quote">"Exceptional student with strong technical skills and innovative thinking."</p>
-                        <div class="endorsement-author">
-                            <strong>Prof. Satya Ranjan Dash</strong>
-                            <span>Dean, School of Computer Applications, KIIT University</span>
-                        </div>
-                    </div>
-                    <div class="endorsement-item">
-                        <p class="endorsement-quote">"Great collaboration skills and deep understanding of modern web technologies."</p>
-                        <div class="endorsement-author">
-                            <strong>Dr. Kamakhya Narain Singh</strong>
-                            <span>Professor, School of Computer Applications, KIIT University</span>
-                        </div>
-                    </div>
-                    <div class="endorsement-item">
-                        <p class="endorsement-quote">"Reliable team player who consistently delivers high-quality solutions."</p>
-                        <div class="endorsement-author">
-                            <strong>Veena Goswami</strong>
-                            <span>Director, School of Computer Applications, KIIT University</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+                <div class="showcase-content">
 
-<!-- Future Projects Section -->
-<section id="future" class="future-section">
-    <div class="container">
-        <div class="section-header" data-aos="fade-up">
-            <h2 class="section-title">Future Projects</h2>
-            <p class="section-subtitle">Upcoming projects and ideas in development</p>
-        </div>
-        
-        <div class="future-grid">
-            {% for project in future_projects %}
-            <div class="future-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
-                <div class="future-icon">
-                    <i class="fas fa-rocket"></i>
-                </div>
-                <div class="future-content">
-                    <div class="future-header">
-                        <h3 class="future-title">{{ project.title }}</h3>
-                        <span class="status-badge status-{{ project.status.lower().replace(' ', '-') }}">
+                    <div class="showcase-header">
+
+                        <h3 class="showcase-title">
+                            {{ project.title }}
+                        </h3>
+
+                        {% if project.status %}
+
+                        <span class="showcase-status status-{{ project.status | lower | replace(' ', '-') }}">
+
+                            <span class="showcase-status-dot"
+                                  aria-hidden="true"></span>
+
                             {{ project.status }}
+
                         </span>
+
+                        {% endif %}
+
                     </div>
-                    <p class="future-description">{{ project.description }}</p>
+
+
+                    <!-- Short description -->
+
+                    <p class="showcase-summary">
+                        {{ project.summary }}
+                    </p>
+
+
+                    <!-- Project metadata -->
+
+                    <div class="showcase-meta">
+
+                        {% if project.category %}
+
+                        <span>
+
+                            <i class="fas fa-tag"
+                               aria-hidden="true"></i>
+
+                            {{ project.category }}
+
+                        </span>
+
+                        {% endif %}
+
+
+                        {% if project.timeline %}
+
+                        <span>
+
+                            <i class="far fa-calendar-alt"
+                               aria-hidden="true"></i>
+
+                            {{ project.timeline }}
+
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Technology stack -->
+
+                    <div class="showcase-tech">
+
+                        {% for tech in project.tech_stack[:6] %}
+
+                        <span class="showcase-tech-tag">
+                            {{ tech }}
+                        </span>
+
+                        {% endfor %}
+
+
+                        {% if project.tech_stack | length > 6 %}
+
+                        <span class="showcase-tech-more">
+
+                            +{{ project.tech_stack | length - 6 }} more
+
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
                 </div>
-            </div>
+
+
+                <!-- Visual detail navigation -->
+
+                <div class="showcase-navigation"
+                     aria-hidden="true">
+
+                    <span class="showcase-arrow">
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </span>
+
+                    <span class="showcase-view-label">
+                        View Project
+                    </span>
+
+                </div>
+
+            </a>
+
             {% endfor %}
+
         </div>
+
     </div>
+
 </section>
 
-<!-- Contact Section -->
-<section id="contact" class="contact-section">
+
+<!-- ==========================================
+     EDUCATION
+     ========================================== -->
+
+<section id="education" class="education-section">
+
     <div class="container">
-        <div class="section-header" data-aos="fade-up">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="section-subtitle">Let's discuss opportunities and collaborate on exciting projects</p>
+
+        <div class="section-header">
+
+            <h2 class="section-title">
+                Education
+            </h2>
+
+            <p class="section-subtitle">
+                My academic journey and continuous learning path.
+            </p>
+
         </div>
-        
-        <div class="contact-content">
-            <div class="contact-info" data-aos="fade-right">
-                <h3>Contact Information</h3>
-                <div class="contact-list">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <strong>Email</strong>
-                            <span>adyaprana21@gmail.com</span>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <strong>Phone</strong>
-                            <span>+91 9237******</span>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-details">
-                            <strong>Location</strong>
-                            <span>Bhubaneswar, India</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="social-links">
-                    <h4>Social Links</h4>
-                    <div class="social-buttons">
-                        <a href="https://github.com/Adyaprana" target="_blank" class="btn btn-outline btn-sm">
-                            <i class="fab fa-github"></i>
-                            GitHub
-                        </a>
-                        <a href="https://www.linkedin.com/in/adyaprana21/" target="_blank" class="btn btn-outline btn-sm">
-                            <i class="fab fa-linkedin"></i>
-                            LinkedIn
-                        </a>
-                        <a href="mailto:adyaprana21@gmail.com" class="btn btn-outline btn-sm">
-                            <i class="fas fa-envelope"></i>
-                            Email
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="contact-form-wrapper" data-aos="fade-left">
-                <div class="contact-form-card">
-                    <h3>Send a Message</h3>
-                    <form class="contact-form" id="contact-form">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="firstName">First Name</label>
-                                <input type="text" id="firstName" name="firstName" required>
+
+        <div class="timeline">
+
+            <div class="timeline-line" aria-hidden="true"></div>
+
+            {% for edu in education %}
+
+            <div class="timeline-item">
+
+                <div class="timeline-content">
+
+                    <article class="education-card">
+
+                        <div class="education-header">
+
+                            <img
+                                src="{{ url_for('static', filename=edu.logo.replace('static/', '', 1)) }}"
+                                alt="{{ edu.institution }} logo"
+                                class="education-logo"
+                                loading="lazy"
+                                decoding="async"
+                                fetchpriority="low">
+
+                            <div class="education-info">
+
+                                <h3 class="education-institution">
+                                    {{ edu.institution }}
+                                </h3>
+
+                                <p class="education-period">
+                                    {{ edu.period }}
+                                </p>
+
                             </div>
-                            <div class="form-group">
-                                <label for="lastName">Last Name</label>
-                                <input type="text" id="lastName" name="lastName" required>
-                            </div>
+
                         </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="4" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full">
-                            <i class="fas fa-paper-plane"></i>
-                            Send Message
-                        </button>
-                    </form>
+
+                        <h4 class="education-degree">
+                            {{ edu.degree }}
+                        </h4>
+
+                        <p class="education-description">
+                            {{ edu.description }}
+                        </p>
+
+                    </article>
+
                 </div>
+
+                <div class="timeline-dot" aria-hidden="true"></div>
+
             </div>
+
+            {% endfor %}
+
         </div>
+
     </div>
+
 </section>
+
+
+<!-- ==========================================
+     FUTURE PROJECTS
+     ========================================== -->
+
+<section id="future" class="future-section">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 class="section-title">
+                Future Projects
+            </h2>
+
+            <p class="section-subtitle">
+                Upcoming projects and ideas in development.
+            </p>
+
+        </div>
+
+        <div class="future-grid">
+
+            {% for project in future_projects %}
+
+            <article class="future-card">
+
+                <div class="future-icon">
+
+                    <i class="fas fa-rocket" aria-hidden="true"></i>
+
+                </div>
+
+                <div class="future-content">
+
+                    <div class="future-header">
+
+                        <h3 class="future-title">
+                            {{ project.title }}
+                        </h3>
+
+                        <span class="status-badge status-{{ project.status.lower().replace(' ', '-') }}">
+
+                            {{ project.status }}
+
+                        </span>
+
+                    </div>
+
+                    <p class="future-description">
+                        {{ project.description }}
+                    </p>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     PROFESSIONAL NETWORK & CONTACT
+     One row on desktop
+     Stacked on mobile
+     ========================================== -->
+
+<!-- Professional Network & Contact -->
+
+<section class="professional-contact-section"
+         aria-label="Professional network and contact">
+
+    <div class="container">
+
+        <div class="connection-grid">
+
+            <!-- Professional Network -->
+
+            <article id="linkedin"
+                     class="connection-card">
+
+                <h2>Professional Network</h2>
+
+                <div class="network-links">
+
+                    <!-- LinkedIn -->
+
+                    <a href="https://www.linkedin.com/in/adyaprana21/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="network-profile">
+
+                        <div class="connection-icon linkedin-mark">
+
+                            <i class="fab fa-linkedin-in"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="network-text">
+
+                            <strong>LinkedIn</strong>
+
+                            <span>Professional profile</span>
+
+                        </div>
+
+                        <i class="fas fa-arrow-up-right-from-square network-arrow"
+                           aria-hidden="true"></i>
+
+                    </a>
+
+                    <!-- GitHub -->
+
+                    <a href="https://github.com/Adyaprana"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="network-profile">
+
+                        <div class="connection-icon github-mark">
+
+                            <i class="fab fa-github"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="network-text">
+
+                            <strong>GitHub</strong>
+
+                            <span>Explore my repositories</span>
+
+                        </div>
+
+                        <i class="fas fa-arrow-up-right-from-square network-arrow"
+                           aria-hidden="true"></i>
+
+                    </a>
+
+<!-- LeetCode -->
+
+<a href="https://leetcode.com/u/Adyaprana/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="network-profile">
+
+    <div class="connection-icon leetcode-mark">
+
+        <svg viewBox="0 0 24 24"
+             width="20"
+             height="20"
+             fill="none"
+             aria-hidden="true">
+
+            <path d="M13.5 3.5L5.7 11.3
+                     Q3 14 5.7 16.7L9 20
+                     Q11.7 22.7 14.4 20L18 16.4"
+                  stroke="currentColor"
+                  stroke-width="2.3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+
+            <path d="M9 8L13 4L18 9"
+                  stroke="#f59e0b"
+                  stroke-width="2.3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+
+            <path d="M10 14H21"
+                  stroke="currentColor"
+                  stroke-width="2.3"
+                  stroke-linecap="round"/>
+
+        </svg>
+
+    </div>
+
+    <div class="network-text">
+
+        <strong>LeetCode</strong>
+
+        <span>DSA, SQL &amp; Problem Solving</span>
+
+    </div>
+
+    <i class="fas fa-arrow-up-right-from-square network-arrow"
+       aria-hidden="true"></i>
+
+</a>
+
+
+                </div>
+
+                <a href="{{ url_for('static', filename='images/Adyaprana-pradhan-Resume.pdf') }}"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="btn btn-outline btn-full">
+
+    <i class="far fa-file-pdf"
+       aria-hidden="true"></i>
+
+    View Resume
+
+    <i class="fas fa-external-link-alt"
+       aria-hidden="true"></i>
+
+</a>
+
+            </article>
+
+
+            <!-- Get In Touch -->
+
+            <article id="contact"
+                     class="connection-card">
+
+                <h2>Get In Touch</h2>
+
+                <div class="connection-details">
+
+                    <div class="connection-detail">
+
+                        <div class="connection-icon">
+
+                            <i class="fas fa-envelope"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="connection-detail-text">
+
+                            <strong>Email</strong>
+
+                            <a href="mailto:adyaprana21@gmail.com">
+                                adyaprana21@gmail.com
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="connection-detail">
+
+                        <div class="connection-icon">
+
+                            <i class="fas fa-phone"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="connection-detail-text">
+
+                            <strong>Phone</strong>
+
+                            <span>+91 9237******</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="connection-detail">
+
+                        <div class="connection-icon">
+
+                            <i class="fas fa-map-marker-alt"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="connection-detail-text">
+
+                            <strong>Location</strong>
+
+                            <span>Bangalore, India</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}

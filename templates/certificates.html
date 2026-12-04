@@ -1,0 +1,1140 @@
+
+{% extends "base.html" %}
+
+{% block title %}Certifications & Credentials | Adyaprana.com{% endblock %}
+
+{% block page_styles %}
+<style>
+
+/* =====================================================
+   ADYAPRANA.COM 2.0
+   Certifications & Credentials
+   Compact Liquid Glass Gallery
+   ===================================================== */
+
+body #site-main > .credentials-page {
+    position: relative;
+    min-height: 0;
+    padding: 100px 0 36px;
+
+    background:
+        radial-gradient(
+            ellipse at 95% 0%,
+            rgba(139, 92, 246, 0.10),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 0% 5%,
+            rgba(59, 130, 246, 0.08),
+            transparent 40%
+        ),
+        var(--bg-primary);
+}
+
+.credentials-page .credentials-shell {
+    width: 100%;
+    max-width: 1120px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding-inline: clamp(16px, 4vw, 32px);
+}
+
+
+/* =====================================================
+   01. PAGE HEADER
+   ===================================================== */
+
+.credentials-page .credentials-header {
+    margin-bottom: 22px;
+}
+
+.credentials-page .credentials-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--link-color);
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+body .credentials-page .credentials-title {
+    margin: 0 0 8px;
+
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+
+    font-size: clamp(24px, 3.5vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+
+    text-align: left;
+}
+
+body .credentials-page .credentials-description {
+    max-width: 650px;
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    text-align: left;
+}
+
+
+/* =====================================================
+   02. LIQUID GLASS CATEGORY FILTERS
+   ===================================================== */
+
+.credentials-page .credentials-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 5px;
+    padding: 5px;
+    margin-bottom: 22px;
+
+    width: fit-content;
+    max-width: 100%;
+
+    background-color: var(--glass-bg-strong);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 999px;
+
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    backdrop-filter: blur(20px) saturate(165%);
+
+    box-shadow:
+        inset 0 1px 2px var(--glass-highlight),
+        inset 0 -1px 1px var(--glass-edge),
+        var(--shadow-sm);
+}
+
+.credentials-page .credential-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+    padding: 8px 13px;
+    min-height: 40px;
+
+    color: var(--text-secondary);
+    background: transparent;
+
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 550;
+
+    white-space: nowrap;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    cursor: pointer;
+
+    transition:
+        color 180ms ease,
+        background-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.credentials-page .credential-filter:hover {
+    color: var(--text-primary);
+    background-color: var(--glass-highlight-soft);
+}
+
+.credentials-page .credential-filter.active {
+    color: var(--link-color);
+
+    background: linear-gradient(
+        145deg,
+        rgba(59, 130, 246, 0.22),
+        rgba(139, 92, 246, 0.12)
+    );
+
+    border-color: rgba(59, 130, 246, 0.25);
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        0 3px 8px rgba(59, 130, 246, 0.08);
+}
+
+
+/* =====================================================
+   03. CERTIFICATE GRID
+   ===================================================== */
+
+.credentials-page .credentials-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: 16px;
+}
+
+.credentials-page .credential-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 7px;
+
+    overflow: hidden;
+
+    background-color: var(--bg-secondary);
+
+    background-image: linear-gradient(
+        150deg,
+        var(--glass-highlight-soft),
+        transparent 45%,
+        var(--glass-highlight-soft)
+    );
+
+    border: 1px solid var(--glass-border);
+    border-radius: 17px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        inset 0 -1px 1px var(--glass-edge),
+        var(--shadow-md);
+
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.credentials-page .credential-card[hidden] {
+    display: none !important;
+}
+
+@media (hover: hover) {
+
+    .credentials-page .credential-card:hover {
+        border-color: var(--glass-border-bright);
+
+        box-shadow:
+            inset 0 1px 2px var(--glass-highlight),
+            var(--shadow-lg);
+    }
+}
+
+
+/* =====================================================
+   04. ORIGINAL CERTIFICATE PREVIEWS
+   ===================================================== */
+
+.credentials-page .credential-preview {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    aspect-ratio: 16 / 11;
+
+    padding: 4px;
+
+    overflow: hidden;
+
+    background-color: var(--bg-primary);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 11px;
+}
+
+body .credentials-page .credential-preview img {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: 100%;
+
+    margin: 0 !important;
+
+    object-fit: contain !important;
+    object-position: center;
+
+    border-radius: 6px;
+}
+
+.credentials-page .credential-expand {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    color: var(--text-primary);
+    font-size: 12px;
+
+    background-color: var(--glass-bg-strong);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 10px;
+
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        var(--shadow-sm);
+}
+
+
+/* =====================================================
+   05. CERTIFICATE INFORMATION
+   ===================================================== */
+
+.credentials-page .credential-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    min-width: 0;
+    gap: 8px;
+    padding: 13px 9px 9px;
+}
+
+.credentials-page .credential-type {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+
+    gap: 5px;
+    padding: 4px 8px;
+
+    color: var(--link-color);
+
+    font-size: 10px;
+    font-weight: 550;
+    line-height: 1.4;
+
+    background-color: rgba(59, 130, 246, 0.08);
+
+    border: 1px solid rgba(59, 130, 246, 0.18);
+    border-radius: 999px;
+}
+
+body .credentials-page .credential-title {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.credentials-page .credential-issuer {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.credentials-page .credential-issuer i {
+    margin-top: 3px;
+    color: var(--link-color);
+}
+
+.credentials-page .credential-date,
+.credentials-page .credential-expiry {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.credentials-page .credential-date i,
+.credentials-page .credential-expiry i {
+    margin-top: 2px;
+    color: var(--purple-text);
+}
+
+
+/* =====================================================
+   06. GLASS ACTION BUTTONS
+   ===================================================== */
+
+.credentials-page .credential-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+
+    margin-top: auto;
+    padding-top: 7px;
+}
+
+.credentials-page .credential-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+
+    min-width: 0;
+    min-height: 40px;
+
+    gap: 6px;
+    padding: 8px 10px;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    background-color: var(--glass-bg);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 999px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        inset 0 -1px 1px var(--glass-edge);
+
+    transition:
+        box-shadow 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+.credentials-page .credential-action:hover {
+    color: var(--link-color);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+.credentials-page .credential-verify {
+    color: var(--link-color);
+}
+
+
+/* =====================================================
+   07. EMPTY STATE
+   ===================================================== */
+
+.credentials-page .credentials-empty {
+    padding: 24px;
+    margin: 10px 0;
+
+    color: var(--text-secondary);
+    text-align: center;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+}
+
+.credentials-page .credentials-empty[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================================
+   08. TABLET RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    .credentials-page .credentials-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 14px;
+    }
+
+    .credentials-page .credentials-filters {
+        border-radius: 20px;
+    }
+}
+
+
+/* =====================================================
+   09. MOBILE RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    body #site-main > .credentials-page {
+        padding:
+            calc(85px + env(safe-area-inset-top, 0px))
+            0 26px;
+    }
+
+    .credentials-page .credentials-shell {
+        padding-inline: 14px;
+    }
+
+    .credentials-page .credentials-header {
+        margin-bottom: 16px;
+    }
+
+    body .credentials-page .credentials-title {
+        font-size: 26px;
+    }
+
+    body .credentials-page .credentials-description {
+        font-size: 13px;
+    }
+
+    .credentials-page .credentials-filters {
+        display: flex;
+        flex-wrap: nowrap;
+
+        width: 100%;
+
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+
+        padding: 4px;
+        margin-bottom: 16px;
+
+        border-radius: 14px;
+
+        scrollbar-width: thin;
+    }
+
+    .credentials-page .credentials-filters[hidden] {
+        display: none !important;
+    }
+
+    .credentials-page .credential-filter {
+        flex-shrink: 0;
+
+        min-height: 44px;
+        padding: 8px 12px;
+
+        font-size: 11px;
+    }
+
+    .credentials-page .credentials-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .credentials-page .credential-card {
+        padding: 6px;
+        border-radius: 15px;
+    }
+
+    .credentials-page .credential-preview {
+        aspect-ratio: 16 / 10;
+        border-radius: 10px;
+    }
+
+    .credentials-page .credential-content {
+        padding: 11px 9px 9px;
+        gap: 7px;
+    }
+
+    body .credentials-page .credential-title {
+        font-size: 14px;
+    }
+
+    .credentials-page .credential-action {
+        min-height: 44px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .credentials-page .credentials-shell {
+        padding-inline: 10px;
+    }
+
+    body .credentials-page .credentials-title {
+        font-size: 23px;
+    }
+}
+
+
+/* =====================================================
+   10. ACCESSIBILITY & MATERIAL FALLBACKS
+   ===================================================== */
+
+.credentials-page .credentials-filters[hidden] {
+    display: none !important;
+}
+
+.credentials-page .credentials-sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .credentials-page *,
+    .credentials-page *::before,
+    .credentials-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+
+    .credentials-page .credentials-filters,
+    .credentials-page .credential-action,
+    .credentials-page .credential-expand {
+        background: var(--bg-secondary);
+
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+
+    .credentials-page .credentials-filters,
+    .credentials-page .credential-action,
+    .credentials-page .credential-expand {
+        background-color: var(--bg-secondary);
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+{# =====================================================
+   Original certificate metadata
+   Based on the supplied PDF documents
+   ===================================================== #}
+
+{% set certificates = [
+
+    {
+        "title": "Azure Fundamentals",
+        "issuer": "Microsoft",
+        "category": "cloud",
+        "type": "Professional Certification",
+        "date": "30 September 2025",
+        "date_label": "Issued",
+        "file": "azure-fundamentals",
+        "verify": "https://verify.certiport.com/",
+        "verify_label": "Verification Portal"
+    },
+
+    {
+        "title": "Ethical Hacking Essentials (EHE)",
+        "issuer": "EC-Council",
+        "category": "security",
+        "type": "Professional Certification",
+        "date": "16 March 2026",
+        "date_label": "Issued",
+        "expiry": "15 March 2029",
+        "file": "ethical-hacking-essentials"
+    },
+
+    {
+        "title": "Python Developer Internship",
+        "issuer": "Codec Technologies Pvt. Ltd.",
+        "category": "professional",
+        "type": "Internship Certificate",
+        "date": "4 July 2026",
+        "date_label": "Completed",
+        "file": "python-internship"
+    },
+
+    {
+        "title": "Professional DevOps",
+        "issuer": "Infosys Springboard",
+        "category": "cloud",
+        "type": "Course Certificate",
+        "date": "1 September 2026",
+        "date_label": "Completed",
+        "file": "professional-devops",
+        "verify": "https://verify.onwingspan.com/",
+        "verify_label": "Verification Portal"
+    },
+
+    {
+        "title": "Mobile Development with Android",
+        "issuer": "Infosys Springboard",
+        "category": "development",
+        "type": "Program Certificate",
+        "date": "14 September 2026",
+        "date_label": "Completed",
+        "file": "android-development",
+        "verify": "https://verify.onwingspan.com/",
+        "verify_label": "Verification Portal"
+    },
+
+    {
+        "title": "Java Programming Fundamentals",
+        "issuer": "Infosys Springboard",
+        "category": "development",
+        "type": "Course Certificate",
+        "date": "27 October 2025",
+        "date_label": "Completed",
+        "file": "java-fundamentals",
+        "verify": "https://verify.onwingspan.com/",
+        "verify_label": "Verification Portal"
+    },
+
+    {
+        "title": "RPA Developer Foundation (v2021.10)",
+        "issuer": "UiPath",
+        "category": "automation",
+        "type": "Diploma of Completion",
+        "date": "30 January 2026",
+        "date_label": "Issued",
+        "file": "rpa-developer"
+    },
+
+    {
+        "title": "Prompt Engineering for ChatGPT",
+        "issuer": "Vanderbilt University · Coursera",
+        "category": "ai",
+        "type": "Course Certificate",
+        "date": "9 September 2024",
+        "date_label": "Completed",
+        "file": "chatgpt-prompt-engineering",
+        "verify": "https://coursera.org/verify/H48E347IVBQA",
+        "verify_label": "Verify Credential"
+    },
+
+    {
+        "title": "Generative AI: Prompt Engineering Basics",
+        "issuer": "IBM · Coursera",
+        "category": "ai",
+        "type": "Course Certificate",
+        "date": "9 September 2024",
+        "date_label": "Completed",
+        "file": "generative-ai-prompt-engineering",
+        "verify": "https://coursera.org/verify/LJ7T8H1RXF4B",
+        "verify_label": "Verify Credential"
+    },
+
+    {
+        "title": "Generative AI: Introduction and Applications",
+        "issuer": "IBM · Coursera",
+        "category": "ai",
+        "type": "Course Certificate",
+        "date": "9 September 2024",
+        "date_label": "Completed",
+        "file": "generative-ai-applications",
+        "verify": "https://coursera.org/verify/PV8XQNHECI4I",
+        "verify_label": "Verify Credential"
+    },
+
+    {
+        "title": "Introduction to Agile",
+        "issuer": "Simplilearn SkillUp",
+        "category": "professional",
+        "type": "Course Certificate",
+        "date": "20 January 2026",
+        "date_label": "Completed",
+        "file": "agile"
+    }
+
+] %}
+
+
+{% set categories = [
+    ("all", "All", "fa-layer-group"),
+    ("ai", "AI & ML", "fa-brain"),
+    ("cloud", "Cloud & DevOps", "fa-cloud"),
+    ("security", "Cyber Security", "fa-shield-alt"),
+    ("development", "Development", "fa-code"),
+    ("automation", "Automation", "fa-robot"),
+    ("professional", "Professional", "fa-briefcase")
+] %}
+
+
+<section class="credentials-page">
+
+    <div class="credentials-shell">
+
+        <!-- Page heading -->
+
+        <header class="credentials-header">
+
+            <span class="credentials-eyebrow">
+                Professional Development
+            </span>
+
+            <h1 class="credentials-title">
+                Certifications &amp; Credentials
+            </h1>
+
+            <p class="credentials-description">
+                A collection of my professional certifications,
+                technical courses and practical learning experiences.
+            </p>
+
+        </header>
+
+
+        <!-- Category filters -->
+
+        <div class="credentials-filters"
+             id="credentials-filters"
+             role="group"
+             aria-label="Filter certificates by category"
+             hidden>
+
+            {% for key, label, icon in categories %}
+
+            <button type="button"
+                    class="credential-filter{% if key == 'all' %} active{% endif %}"
+                    data-filter="{{ key }}"
+                    aria-pressed="{{ 'true' if key == 'all' else 'false' }}"
+                    aria-controls="credentials-grid">
+
+                <i class="fas {{ icon }}"
+                   aria-hidden="true"></i>
+
+                {{ label }}
+
+            </button>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Certificate gallery -->
+
+        <div class="credentials-grid"
+             id="credentials-grid">
+
+            {% for certificate in certificates %}
+
+            {% set pdf_url = url_for(
+                'static',
+                filename='certificates/' ~ certificate.file ~ '.pdf'
+            ) %}
+
+            {% set image_url = url_for(
+                'static',
+                filename='certificates/' ~ certificate.file ~ '.png'
+            ) %}
+
+            <article class="credential-card"
+                     data-category="{{ certificate.category }}">
+
+                <!-- Original certificate image -->
+
+                <a href="{{ pdf_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="credential-preview"
+                   aria-label="Open {{ certificate.title }} certificate PDF in a new tab">
+
+                    <img
+                        src="{{ image_url }}"
+                        alt="{{ certificate.title }} certificate issued by {{ certificate.issuer }}"
+                        {% if loop.index > 3 %}
+                        loading="lazy"
+                        {% endif %}
+                        decoding="async">
+
+                    <span class="credential-expand"
+                          aria-hidden="true">
+
+                        <i class="fas fa-expand-alt"></i>
+
+                    </span>
+
+                </a>
+
+
+                <!-- Certificate metadata -->
+
+                <div class="credential-content">
+
+                    <span class="credential-type">
+
+                        <i class="fas fa-award"
+                           aria-hidden="true"></i>
+
+                        {{ certificate.type }}
+
+                    </span>
+
+                    <h2 class="credential-title">
+
+                        {{ certificate.title }}
+
+                    </h2>
+
+                    <div class="credential-issuer">
+
+                        <i class="fas fa-building"
+                           aria-hidden="true"></i>
+
+                        <span>
+                            {{ certificate.issuer }}
+                        </span>
+
+                    </div>
+
+                    <div class="credential-date">
+
+                        <i class="far fa-calendar-alt"
+                           aria-hidden="true"></i>
+
+                        <span>
+                            {{ certificate.date_label }}:
+                            {{ certificate.date }}
+                        </span>
+
+                    </div>
+
+
+                    {% if certificate.expiry %}
+
+                    <div class="credential-expiry">
+
+                        <i class="far fa-clock"
+                           aria-hidden="true"></i>
+
+                        <span>
+                            Expires: {{ certificate.expiry }}
+                        </span>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- Certificate actions -->
+
+                    <div class="credential-actions">
+
+                        <a href="{{ pdf_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="credential-action"
+                           aria-label="View {{ certificate.title }} PDF">
+
+                            <i class="far fa-file-pdf"
+                               aria-hidden="true"></i>
+
+                            View Certificate
+
+                        </a>
+
+
+                        {% if certificate.verify %}
+
+                        <a href="{{ certificate.verify }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="credential-action credential-verify"
+                           aria-label="{{ certificate.verify_label }} for {{ certificate.title }}">
+
+                            <i class="fas fa-arrow-up-right-from-square"
+                               aria-hidden="true"></i>
+
+                            {{ certificate.verify_label }}
+
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Empty filter result -->
+
+        <div class="credentials-empty"
+             id="credentials-empty"
+             hidden>
+
+            No certificates available in this category.
+
+        </div>
+
+        <span class="credentials-sr-only"
+              id="credentials-status"
+              role="status"
+              aria-live="polite"></span>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block page_scripts %}
+
+<script>
+
+/* =====================================================
+   Certificate Category Filtering
+   No external JavaScript dependencies
+   ===================================================== */
+
+(() => {
+
+    'use strict';
+
+    const filters = document.getElementById(
+        'credentials-filters'
+    );
+
+    const grid = document.getElementById(
+        'credentials-grid'
+    );
+
+    const empty = document.getElementById(
+        'credentials-empty'
+    );
+
+    const status = document.getElementById(
+        'credentials-status'
+    );
+
+    if (!filters || !grid) return;
+
+
+    const buttons = Array.from(
+        filters.querySelectorAll('.credential-filter')
+    );
+
+    const cards = Array.from(
+        grid.querySelectorAll('.credential-card')
+    );
+
+
+    /* Reveal functional filters when JavaScript loads */
+
+    filters.hidden = false;
+
+
+    function filterCertificates(category) {
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+
+            const visible =
+                category === 'all' ||
+                card.dataset.category === category;
+
+            card.hidden = !visible;
+
+            if (visible) {
+                visibleCount += 1;
+            }
+
+        });
+
+
+        buttons.forEach(button => {
+
+            const active =
+                button.dataset.filter === category;
+
+            button.classList.toggle(
+                'active',
+                active
+            );
+
+            button.setAttribute(
+                'aria-pressed',
+                String(active)
+            );
+
+        });
+
+
+        if (empty) {
+
+            empty.hidden = visibleCount !== 0;
+
+        }
+
+
+        if (status) {
+
+            status.textContent =
+                `${visibleCount} certificates displayed.`;
+
+        }
+
+    }
+
+
+    buttons.forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            filterCertificates(
+                button.dataset.filter
+            );
+
+        });
+
+    });
+
+})();
+
+</script>
+
+{% endblock %}

@@ -1,142 +1,2007 @@
+
 {% extends "base.html" %}
 
-{% block title %}{{ post.title }} - Blog-adyaprana.com{% endblock %}
+{% block title %}{{ post.title }} | Adyaprana.com{% endblock %}
+
+{% block page_styles %}
+<style>
+
+/* =====================================================
+   ADYAPRANA.COM 2.0
+   Compact Technical Journal
+   Liquid Glass | Developer Edition
+   ===================================================== */
+
+body #site-main > .journal-page {
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 96px 0 32px;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 0%,
+            rgba(139, 92, 246, 0.09),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(59, 130, 246, 0.07),
+            transparent 38%
+        ),
+        var(--bg-primary);
+}
+
+.journal-page .journal-shell {
+    width: 100%;
+    max-width: 940px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding-inline: 24px;
+}
+
+
+/* =====================================================
+   01. BACK NAVIGATION
+   ===================================================== */
+
+.journal-page .journal-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.journal-page .journal-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 14px;
+
+    color: var(--link-color);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+
+    background-color: var(--glass-bg-strong);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 999px;
+
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        inset 0 -1px 1px var(--glass-edge),
+        var(--shadow-sm);
+
+    transition:
+        background-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.journal-page .journal-back:hover {
+    color: var(--text-primary);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+.journal-page .journal-label {
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* =====================================================
+   02. COMPACT ARTICLE HEADER
+   ===================================================== */
+
+.journal-page .journal-header {
+    margin-bottom: 18px;
+}
+
+.journal-page .journal-category {
+    display: inline-block;
+    margin-bottom: 8px;
+
+    color: var(--link-color);
+
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+body .journal-page .journal-title {
+    margin: 0 0 14px;
+    padding: 0;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-size: clamp(23px, 2.5vw, 30px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+
+    text-align: left;
+    overflow-wrap: break-word;
+    hyphens: none;
+}
+
+
+/* =====================================================
+   03. AUTHOR INFORMATION
+   ===================================================== */
+
+.journal-page .journal-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.journal-page .journal-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 50%;
+
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+
+    background-image:
+        var(--glass-gradient),
+        var(--gradient-primary);
+
+    box-shadow:
+        inset 0 1px 2px var(--glass-highlight);
+}
+
+.journal-page .journal-author-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.journal-page .journal-author-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.journal-page .journal-date {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+
+/* =====================================================
+   04. IMAGE, TAGS AND SHARING — ONE ROW
+   ===================================================== */
+
+.journal-page .journal-info-panel {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(0, 1.15fr);
+
+    align-items: center;
+
+    gap: 18px;
+    padding: 10px;
+    margin: 20px 0 28px;
+
+    background-color: var(--bg-secondary);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 18px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        inset 0 -1px 1px var(--glass-edge),
+        var(--shadow-md);
+}
+
+.journal-page .journal-info-panel.no-cover {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.journal-page .journal-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    height: 160px;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: var(--bg-primary);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+}
+
+body .journal-page .journal-cover img {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: 100%;
+    max-height: 160px;
+
+    margin: 0 !important;
+
+    object-fit: contain !important;
+    border-radius: 11px;
+}
+
+.journal-page .journal-info-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+    gap: 14px;
+    padding: 8px 12px 8px 0;
+}
+
+.journal-page .journal-info-label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* =====================================================
+   05. TECHNOLOGY TAGS
+   ===================================================== */
+
+.journal-page .journal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.journal-page .journal-tag {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    color: var(--link-color);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    background-color: rgba(59, 130, 246, 0.08);
+
+    border: 1px solid rgba(59, 130, 246, 0.18);
+    border-radius: 999px;
+}
+
+
+/* =====================================================
+   06. DIRECT SOCIAL SHARING
+   ===================================================== */
+
+.journal-page .journal-share-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.journal-page .journal-share-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    color: var(--text-primary);
+
+    font-size: 15px;
+    text-decoration: none;
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 12px;
+
+    background-color: var(--glass-bg);
+    background-image: var(--glass-gradient);
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        var(--shadow-sm);
+
+    transition:
+        background-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.journal-page .journal-share-link:hover {
+    color: #ffffff;
+    box-shadow: var(--glass-shadow-hover);
+}
+
+.journal-page .share-x:hover {
+    background-color: #000000;
+}
+
+.journal-page .share-linkedin:hover {
+    background-color: #0077b5;
+}
+
+.journal-page .share-facebook:hover {
+    background-color: #1877f2;
+}
+
+.journal-page .x-symbol {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   07. ARTICLE READING AREA
+   ===================================================== */
+
+.journal-page .journal-article,
+.journal-page .journal-body {
+    width: 100%;
+    min-width: 0;
+}
+
+.journal-page .journal-body {
+    color: var(--text-secondary);
+
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    text-align: left;
+}
+
+body .journal-page .journal-body p {
+    margin: 0 0 14px;
+    padding: 0;
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: var(--text-secondary);
+
+    text-align: left;
+    overflow-wrap: break-word;
+    hyphens: none;
+}
+
+body .journal-page .journal-body h2,
+body .journal-page .journal-body h3 {
+    margin: 24px 0 10px;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+
+    text-align: left;
+}
+
+body .journal-page .journal-body h4 {
+    margin: 18px 0 8px;
+
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: var(--text-primary);
+}
+
+.journal-page .journal-body strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.journal-page .journal-body a {
+    color: var(--link-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.journal-page .journal-body ul,
+.journal-page .journal-body ol {
+    margin: 10px 0 18px;
+    padding-left: 22px;
+}
+
+.journal-page .journal-body li {
+    margin-bottom: 6px;
+
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.journal-page .journal-body li::marker {
+    color: var(--primary-color);
+}
+
+
+/* =====================================================
+   08. COMPACT DEVELOPER CODE WINDOWS
+   ===================================================== */
+
+.journal-page {
+    --journal-code-font:
+        "JetBrains Mono",
+        "Cascadia Code",
+        "SFMono-Regular",
+        Consolas,
+        "Liberation Mono",
+        monospace;
+
+    --journal-code-bg: var(--bg-secondary);
+    --journal-code-header: var(--bg-tertiary);
+}
+
+.journal-page .code-window {
+    width: 100%;
+    min-width: 0;
+
+    margin: 14px 0 20px;
+
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+
+    background-color: var(--journal-code-bg);
+
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight-soft),
+        var(--shadow-sm);
+}
+
+
+/* Code window toolbar */
+
+.journal-page .code-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 40px;
+    padding: 5px 10px;
+
+    gap: 10px;
+
+    background-color: var(--journal-code-header);
+
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.journal-page .code-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.journal-page .code-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.journal-page .code-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.journal-page .code-dot-red {
+    background: #ef4444;
+}
+
+.journal-page .code-dot-yellow {
+    background: #f59e0b;
+}
+
+.journal-page .code-dot-green {
+    background: #4ade80;
+}
+
+.journal-page .code-language {
+    color: var(--text-secondary);
+
+    font-family: var(--journal-code-font);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+
+/* Copy code button */
+
+.journal-page .code-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    gap: 6px;
+    padding: 5px 10px;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+
+    border: 1px solid var(--glass-border);
+    border-radius: 7px;
+
+    background-color: var(--glass-bg);
+    background-image: var(--glass-gradient);
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight-soft);
+}
+
+.journal-page .code-copy:hover {
+    border-color: var(--glass-border-bright);
+    background-color: var(--glass-highlight-soft);
+}
+
+.journal-page .code-copy.copied {
+    color: var(--status-green);
+    border-color: rgba(34, 197, 94, 0.30);
+}
+
+.journal-page .code-copy i {
+    font-size: 11px;
+}
+
+
+/* Actual program code */
+
+body .journal-page .journal-body pre {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 14px 0;
+    padding: 12px 15px;
+
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+
+    color: var(--link-color);
+
+    background: var(--journal-code-bg);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+
+    font-family: var(--journal-code-font);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.65;
+
+    white-space: pre;
+    word-break: normal;
+    overflow-wrap: normal;
+    tab-size: 4;
+
+    scrollbar-width: thin;
+}
+
+body .journal-page .code-window pre {
+    margin: 0 !important;
+    padding: 12px 15px !important;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
+}
+
+body .journal-page .journal-body pre code {
+    display: block;
+
+    width: max-content;
+    min-width: 100%;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: transparent;
+    color: inherit;
+
+    font-family: var(--journal-code-font);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.65;
+
+    border: none;
+    border-radius: 0;
+
+    white-space: pre !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    hyphens: none;
+}
+
+
+/* Inline code */
+
+body .journal-page .journal-body
+code:not(pre code) {
+    display: inline;
+
+    padding: 2px 5px;
+
+    color: var(--purple-text);
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 5px;
+
+    font-family: var(--journal-code-font);
+    font-size: 0.85em;
+    font-weight: 400;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   09. ADDITIONAL ARTICLE ELEMENTS
+   ===================================================== */
+
+.journal-page .journal-body blockquote {
+    margin: 18px 0;
+    padding: 12px 16px;
+
+    color: var(--text-secondary);
+
+    background: var(--bg-secondary);
+    border-left: 3px solid var(--primary-color);
+    border-radius: 0 10px 10px 0;
+}
+
+.journal-page .journal-body blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.journal-page .journal-body img {
+    display: block;
+
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 320px;
+
+    margin: 18px auto;
+
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.journal-page .journal-body hr {
+    height: 1px;
+    margin: 24px 0;
+
+    background: var(--border-color);
+    border: 0;
+}
+
+
+/* =====================================================
+   10. COMPACT RELATED ARTICLES
+   ===================================================== */
+
+.journal-page .journal-related {
+    margin-top: 28px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+body .journal-page .journal-related-heading {
+    margin: 0 0 14px;
+
+    color: var(--text-primary);
+
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+}
+
+.journal-page .journal-related-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.journal-page .journal-related-card {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    padding: 8px;
+
+    min-width: 0;
+
+    color: var(--text-primary);
+    text-decoration: none;
+
+    background-color: var(--bg-secondary);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 13px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight-soft);
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.journal-page .journal-related-card:hover {
+    color: var(--text-primary);
+    border-color: var(--glass-border-bright);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+.journal-page .journal-related-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 80px;
+    min-width: 80px;
+    height: 66px;
+
+    overflow: hidden;
+
+    background: var(--bg-primary);
+    border-radius: 8px;
+}
+
+body .journal-page .journal-related-image img {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: contain !important;
+    margin: 0;
+}
+
+.journal-page .journal-related-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.journal-page .journal-related-category {
+    display: block;
+    margin-bottom: 4px;
+
+    font-size: 10px;
+    color: var(--link-color);
+}
+
+body .journal-page .journal-related-title {
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+
+    text-align: left;
+}
+
+.journal-page .journal-related-arrow {
+    color: var(--link-color);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.journal-page .journal-end {
+    display: flex;
+    justify-content: center;
+    margin-top: 22px;
+}
+
+
+/* Accessible copy feedback */
+
+.journal-page .journal-sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+/* =====================================================
+   11. TABLET RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+    body #site-main > .journal-page {
+        padding-top: 90px;
+    }
+
+    .journal-page .journal-shell {
+        padding-inline: 20px;
+    }
+
+    .journal-page .journal-related-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* =====================================================
+   12. MOBILE RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    body #site-main > .journal-page {
+        padding:
+            calc(85px + env(safe-area-inset-top, 0px))
+            0 26px;
+    }
+
+    .journal-page .journal-shell {
+        padding-inline: 16px;
+    }
+
+    .journal-page .journal-topbar {
+        margin-bottom: 16px;
+    }
+
+    .journal-page .journal-back {
+        min-height: 44px;
+    }
+
+    .journal-page .journal-label {
+        font-size: 9px;
+    }
+
+    body .journal-page .journal-title {
+        font-size: 23px;
+        line-height: 1.28;
+        margin-bottom: 12px;
+    }
+
+    .journal-page .journal-info-panel {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 12px;
+        padding: 8px;
+        margin: 18px 0 22px;
+
+        border-radius: 15px;
+    }
+
+    .journal-page .journal-cover {
+        height: 145px;
+    }
+
+    body .journal-page .journal-cover img {
+        max-height: 145px;
+    }
+
+    .journal-page .journal-info-details {
+        padding: 5px;
+        gap: 13px;
+    }
+
+    .journal-page .journal-share-link {
+        width: 44px;
+        height: 44px;
+    }
+
+    .journal-page .journal-body,
+    body .journal-page .journal-body p,
+    .journal-page .journal-body li {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    body .journal-page .journal-body h2,
+    body .journal-page .journal-body h3 {
+        margin: 20px 0 8px;
+        font-size: 18px;
+    }
+
+    .journal-page .code-window {
+        margin: 12px 0 18px;
+        border-radius: 10px;
+    }
+
+    .journal-page .code-toolbar {
+        padding: 4px 8px;
+        min-height: 40px;
+    }
+
+    .journal-page .code-copy {
+        min-height: 44px;
+    }
+
+    body .journal-page .journal-body pre,
+    body .journal-page .journal-body pre code {
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    body .journal-page .code-window pre {
+        padding: 10px 12px !important;
+    }
+
+    .journal-page .journal-related-image {
+        width: 72px;
+        min-width: 72px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .journal-page .journal-shell {
+        padding-inline: 12px;
+    }
+
+    body .journal-page .journal-title {
+        font-size: 21px;
+    }
+
+    .journal-page .journal-label {
+        display: none;
+    }
+
+    .journal-page .code-toolbar-left {
+        gap: 7px;
+    }
+}
+
+
+/* =====================================================
+   13. ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .journal-page *,
+    .journal-page *::before,
+    .journal-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+
+    .journal-page .journal-info-panel,
+    .journal-page .journal-back,
+    .journal-page .journal-share-link,
+    .journal-page .journal-related-card,
+    .journal-page .code-copy {
+        background: var(--bg-secondary);
+
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+
+    .journal-page .journal-back {
+        background-color: var(--bg-secondary);
+    }
+}
+/* Author profile photograph */
+
+.journal-page .journal-avatar {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    padding: 2px;
+    overflow: hidden;
+
+    border-radius: 50%;
+    border: 1px solid var(--glass-border-bright);
+
+    background-color: var(--glass-bg);
+    background-image: var(--glass-gradient);
+
+    box-shadow:
+        inset 0 1px 2px var(--glass-highlight),
+        0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+body .journal-page .journal-avatar img {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    padding: 0;
+
+    object-fit: cover !important;
+    object-position: center;
+
+    border-radius: 50%;
+}
+
+/* Mobile profile photograph */
+
+@media (max-width: 600px) {
+
+    .journal-page .journal-avatar {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+</style>
+{% endblock %}
+
 
 {% block content %}
-<!-- Blog Post Hero -->
-<section class="blog-post-hero">
-    <div class="container">
-        <div class="blog-post-header" data-aos="fade-up">
-            <div class="post-meta">
-                <a href="{{ url_for('blog') }}" class="back-link">
-                    <i class="fas fa-arrow-left"></i>
-                    Back to Blog
+
+{# Always share the production URL, not localhost #}
+
+{% set article_url =
+    'https://www.adyaprana.com'
+    ~ url_for('blog_post', post_id=post.id)
+%}
+
+<section class="journal-page">
+
+    <div class="journal-shell">
+
+        <!-- Back navigation -->
+
+        <div class="journal-topbar">
+
+            <a href="{{ url_for('social', view='blog') }}"
+               class="journal-back">
+
+                <i class="fas fa-arrow-left"
+                   aria-hidden="true"></i>
+
+                All Articles
+
+            </a>
+
+            <span class="journal-label">
+                Technical Journal
+            </span>
+
+        </div>
+
+
+        <article class="journal-article"
+                 aria-labelledby="journal-title">
+
+            <!-- Compact article heading -->
+
+            <header class="journal-header">
+
+                {% if post.category %}
+
+                <span class="journal-category">
+
+                    {{ post.category }}
+
+                </span>
+
+                {% endif %}
+
+                <h1 id="journal-title"
+                    class="journal-title">
+
+                    {{ post.title }}
+
+                </h1>
+
+                <div class="journal-author">
+
+
+    <img
+        src="{{ url_for('static', filename='images/profile.png') }}"
+        alt=""
+        width="40"
+        height="40"
+        decoding="async">
+
+
+                    </span>
+
+                    <div class="journal-author-details">
+
+                        <span class="journal-author-name">
+                            {{ post.author }}
+                        </span>
+
+                        <time class="journal-date"
+                              datetime="{{ post.date }}">
+
+                            {{ post.date }}
+
+                        </time>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Image, tags and sharing in one row -->
+
+            <div class="journal-info-panel{% if not post.image %} no-cover{% endif %}">
+
+                {% if post.image %}
+
+                <figure class="journal-cover">
+
+                    <img
+                        src="{{ url_for('static', filename=post.image) }}"
+                        alt="{{ post.title }}"
+                        fetchpriority="high"
+                        decoding="async">
+
+                </figure>
+
+                {% endif %}
+
+
+                <div class="journal-info-details">
+
+                    <!-- Article tags -->
+
+                    {% if post.tags %}
+
+                    <div>
+
+                        <span class="journal-info-label">
+                            Topics
+                        </span>
+
+                        <div class="journal-tags">
+
+                            {% for tag in post.tags %}
+
+                            <span class="journal-tag">
+
+                                {{ tag }}
+
+                            </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- Direct external sharing links -->
+
+                    <div>
+
+                        <span class="journal-info-label">
+                            Share Article
+                        </span>
+
+                        
+<div class="journal-share-links">
+
+    <!-- X / Twitter -->
+
+    <a href="https://twitter.com/intent/tweet?url={{ article_url | urlencode }}&amp;text={{ post.title | urlencode }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="journal-share-link share-x"
+       aria-label="Share on X"
+       title="Share on X">
+
+        <span class="x-symbol"
+              aria-hidden="true">𝕏</span>
+
+    </a>
+
+
+    <!-- LinkedIn -->
+
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ article_url | urlencode }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="journal-share-link share-linkedin"
+       aria-label="Share on LinkedIn"
+       title="Share on LinkedIn">
+
+        <i class="fab fa-linkedin-in"
+           aria-hidden="true"></i>
+
+    </a>
+
+
+    <!-- Facebook -->
+
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ article_url | urlencode }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="journal-share-link share-facebook"
+       aria-label="Share on Facebook"
+       title="Share on Facebook">
+
+        <i class="fab fa-facebook-f"
+           aria-hidden="true"></i>
+
+    </a>
+
+
+    <!-- WhatsApp -->
+
+    <a href="https://wa.me/?text={{ (post.title ~ ' ' ~ article_url) | urlencode }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="journal-share-link share-whatsapp"
+       aria-label="Share on WhatsApp"
+       title="Share on WhatsApp">
+
+        <i class="fab fa-whatsapp"
+           aria-hidden="true"></i>
+
+    </a>
+
+
+    <!-- Telegram -->
+
+    <a href="https://t.me/share/url?url={{ article_url | urlencode }}&amp;text={{ post.title | urlencode }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="journal-share-link share-telegram"
+       aria-label="Share on Telegram"
+       title="Share on Telegram">
+
+        <i class="fab fa-telegram-plane"
+           aria-hidden="true"></i>
+
+    </a>
+
+
+    <!-- Reddit -->
+
+    <a href="https://www.reddit.com/submit?url={{ article_url | urlencode }}&amp;title={{ post.title | urlencode }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="journal-share-link share-reddit"
+       aria-label="Share on Reddit"
+       title="Share on Reddit">
+
+        <i class="fab fa-reddit-alien"
+           aria-hidden="true"></i>
+
+    </a>
+
+
+    <!-- Email -->
+
+    <a href="mailto:?subject={{ post.title | urlencode }}&amp;body={{ (post.title ~ '\n\n' ~ article_url) | urlencode }}"
+       class="journal-share-link share-email"
+       aria-label="Share via email"
+       title="Share via email">
+
+        <i class="fas fa-envelope"
+           aria-hidden="true"></i>
+
+    </a>
+
+
+    <!-- Copy Article Link -->
+
+    <button type="button"
+            id="copy-article-link"
+            data-url="{{ article_url }}"
+            class="journal-share-link share-copy"
+            aria-label="Copy article link"
+            title="Copy article link">
+
+        <i class="fas fa-link"
+           aria-hidden="true"></i>
+
+    </button>
+
+</div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Original article content -->
+
+            <div class="journal-body"
+                 id="journal-body">
+
+                {{ post.content | safe }}
+
+            </div>
+
+        </article>
+
+
+        <!-- Related articles -->
+
+        {% if related_posts %}
+
+        <div class="journal-related">
+
+            <h2 class="journal-related-heading">
+
+                Continue Reading
+
+            </h2>
+
+            <div class="journal-related-grid">
+
+                {% for related in related_posts %}
+
+                <a href="{{ url_for('blog_post', post_id=related.id) }}"
+                   class="journal-related-card">
+
+                    {% if related.image %}
+
+                    <div class="journal-related-image">
+
+                        <img
+                            src="{{ url_for('static', filename=related.image) }}"
+                            alt=""
+                            loading="lazy"
+                            decoding="async">
+
+                    </div>
+
+                    {% endif %}
+
+                    <div class="journal-related-text">
+
+                        {% if related.category %}
+
+                        <span class="journal-related-category">
+
+                            {{ related.category }}
+
+                        </span>
+
+                        {% endif %}
+
+                        <h3 class="journal-related-title">
+
+                            {{ related.title }}
+
+                        </h3>
+
+                    </div>
+
+                    <i class="fas fa-arrow-right journal-related-arrow"
+                       aria-hidden="true"></i>
+
                 </a>
-                <span class="post-category">{{ post.category }}</span>
+
+                {% endfor %}
+
             </div>
-            <h1 class="blog-post-title">{{ post.title }}</h1>
-            <div class="blog-post-meta">
-                <div class="author-info">
-                 <img src="https://ui-avatars.com/api/?name={{ post.author|urlencode }}&background=3b82f6&color=ffffff&size=50" alt="{{ post.author }}" class="author-avatar">
-                    <div class="author-details">
-                        <span class="author-name">{{ post.author }}</span>
-                        <span class="post-date">{{ post.date }}</span>
-                    </div>
-                </div>
-                <div class="post-stats">
-                    <span class="post-stat">
-                        <i class="fas fa-clock"></i>
-                        {{ post.read_time }}
-                    </span>
-                    <span class="post-stat">
-                        <i class="fas fa-eye"></i>
-                        {{ post.views }} views
-                    </span>
-                    <span class="post-stat">
-                        <i class="fas fa-heart"></i>
-                        {{ post.likes }} likes
-                    </span>
-                </div>
-            </div>
+
         </div>
+
+        {% endif %}
+
+
+        <!-- Return to Social / Blog -->
+
+        <div class="journal-end">
+
+            <a href="{{ url_for('social', view='blog') }}"
+               class="journal-back">
+
+                <i class="fas fa-book-open"
+                   aria-hidden="true"></i>
+
+                Explore All Articles
+
+            </a>
+
+        </div>
+
+
+        <!-- Screen reader copy feedback -->
+
+        <span id="journal-copy-status"
+              class="journal-sr-only"
+              role="status"
+              aria-live="polite"></span>
+
     </div>
+
 </section>
 
-<!-- Blog Post Content -->
-<section class="blog-post-content">
-    <div class="container">
-        <div class="blog-post-layout">
-            <article class="blog-post-article" data-aos="fade-up">
-                <div class="blog-post-image">
-                    <img src="{{ url_for('static', filename=post.image) }}" alt="{{ post.title }}">
+{% endblock %}
 
-                </div>
-                
-                <div class="blog-post-body">
-                    {{ post.content | safe }}
-                </div>
 
-                <div class="blog-post-tags">
-                    <h4>Tags:</h4>
-                    <div class="tag-list">
-                        {% for tag in post.tags %}
-                        <span class="tag">{{ tag }}</span>
-                        {% endfor %}
-                    </div>
-                </div>
+{% block page_scripts %}
 
-                <div class="blog-post-actions">
-                    <button class="action-btn like-btn">
-                        <i class="fas fa-heart"></i>
-                        Like ({{ post.likes }})
-                    </button>
-                    <button class="action-btn bookmark-btn">
-                        <i class="fas fa-bookmark"></i>
-                        share
-                    </button>
-                    <button class="action-btn bookmark-btn">
-                        <i class="fas fa-bookmark"></i>
-                        Bookmark
-                    </button>
-                </div>
-            </article>
+<script>
 
-            <aside class="blog-post-sidebar" data-aos="fade-left">
-                <div class="sidebar-widget">
-                    <h4>Table of Contents</h4>
-                    <nav class="toc">
-                        <ul>
-                            <li><a href="#introduction">Introduction</a></li>
-                            <li><a href="#main-content">Main Content</a></li>
-                            <li><a href="#conclusion">Conclusion</a></li>
-                        </ul>
-                    </nav>
-                </div>
+/* =====================================================
+   ADYAPRANA.COM 2.0
+   Developer Code Window & Clipboard Engine
+   ===================================================== */
 
-                <div class="sidebar-widget">
-                    <h4>Share This Post</h4>
-                    <div class="share-buttons">
-                        <a href="#" class="share-btn twitter">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="#" class="share-btn linkedin">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="#" class="share-btn facebook">
-                            <i class="fab fa-facebook"></i>
-                        </a>
-                        <a href="#" class="share-btn copy">
-                            <i class="fas fa-link"></i>
-                        </a>
-                    </div>
-                </div>
-            </aside>
-        </div>
-    </div>
-</section>
+(() => {
 
-<!-- Related Posts -->
-{% if related_posts %}
-<section class="related-posts">
-    <div class="container">
-        <h3 class="related-posts-title" data-aos="fade-up">Related Articles</h3>
-        <div class="related-posts-grid">
-            {% for related_post in related_posts %}
-            <article class="related-post-card" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
-                <div class="related-post-image">
-                    <img src="{{ url_for('static', filename=related_post.image) }}" alt="{{ related_post.title }}">
-                </div>
-                <div class="related-post-content">
-                    <span class="post-category">{{ related_post.category }}</span>
-                    <h4 class="related-post-title">
-                        <a href="{{ url_for('blog_post', post_id=related_post.id) }}">{{ related_post.title }}</a>
-                    </h4>
-                    <span class="post-read-time">{{ related_post.read_time }}</span>
-                </div>
-            </article>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-{% endif %}
+    'use strict';
+
+    const article = document.getElementById('journal-body');
+
+    const status = document.getElementById(
+        'journal-copy-status'
+    );
+
+    if (!article) return;
+
+
+    /* ----------------------------------------------
+       Remove extra indentation caused by HTML source
+       Preserve actual program indentation
+       ---------------------------------------------- */
+
+    function normalizeCode(source) {
+
+        const lines = source
+            .replace(/\r\n?/g, '\n')
+            .split('\n');
+
+        while (
+            lines.length &&
+            lines[0].trim() === ''
+        ) {
+            lines.shift();
+        }
+
+        while (
+            lines.length &&
+            lines[lines.length - 1].trim() === ''
+        ) {
+            lines.pop();
+        }
+
+        const nonEmpty = lines.filter(
+            line => line.trim() !== ''
+        );
+
+        if (!nonEmpty.length) return '';
+
+        let commonIndent =
+            nonEmpty[0].match(/^[ \t]*/)[0];
+
+        for (const line of nonEmpty) {
+
+            while (
+                commonIndent &&
+                !line.startsWith(commonIndent)
+            ) {
+                commonIndent =
+                    commonIndent.slice(0, -1);
+            }
+        }
+
+        return lines
+            .map(line => {
+
+                if (line.trim() === '') return '';
+
+                return line.startsWith(commonIndent)
+                    ? line.slice(commonIndent.length)
+                    : line;
+
+            })
+            .join('\n');
+    }
+
+
+    /* ----------------------------------------------
+       Detect programming language or terminal setup
+       ---------------------------------------------- */
+
+    function detectLanguage(code, element) {
+
+        const match = element.className.match(
+            /(?:language|lang)-([\w-]+)/
+        );
+
+        const names = {
+            python: 'Python',
+            py: 'Python',
+            bash: 'Terminal',
+            shell: 'Terminal',
+            sh: 'Terminal',
+            cmd: 'Command Prompt',
+            powershell: 'PowerShell',
+            javascript: 'JavaScript',
+            js: 'JavaScript',
+            typescript: 'TypeScript',
+            ts: 'TypeScript',
+            html: 'HTML',
+            css: 'CSS',
+            sql: 'SQL',
+            json: 'JSON',
+            yaml: 'YAML',
+            yml: 'YAML'
+        };
+
+        if (match) {
+
+            return names[match[1].toLowerCase()]
+                || match[1];
+
+        }
+
+        if (
+            /^(?:python\s+-m|pip\s+install|source\s+|npm\s+|git\s+|docker\s+|sudo\s+)/im
+                .test(code)
+        ) {
+            return 'Terminal';
+        }
+
+        if (
+            /^(?:from\s+\S+\s+import|import\s+|def\s+|class\s+|@app\.)/m
+                .test(code)
+        ) {
+            return 'Python';
+        }
+
+        if (
+            /^(?:const\s+|let\s+|function\s+|console\.log)/m
+                .test(code)
+        ) {
+            return 'JavaScript';
+        }
+
+        return 'Code';
+    }
+
+
+    /* ----------------------------------------------
+       Clipboard fallback for older browsers
+       ---------------------------------------------- */
+
+    function fallbackCopy(text) {
+
+        const field = document.createElement('textarea');
+
+        const previousFocus = document.activeElement;
+
+        const selection = window.getSelection();
+
+        const previousRange =
+            selection && selection.rangeCount
+                ? selection.getRangeAt(0).cloneRange()
+                : null;
+
+        field.value = text;
+
+        field.setAttribute('readonly', '');
+
+        field.style.position = 'fixed';
+        field.style.left = '0';
+        field.style.top = '0';
+        field.style.opacity = '0';
+        field.style.pointerEvents = 'none';
+
+        document.body.appendChild(field);
+
+        try {
+
+            field.select();
+
+            field.setSelectionRange(
+                0,
+                field.value.length
+            );
+
+            return document.execCommand('copy');
+
+        } catch (_) {
+
+            return false;
+
+        } finally {
+
+            field.remove();
+
+            if (previousFocus instanceof HTMLElement) {
+                previousFocus.focus({
+                    preventScroll: true
+                });
+            }
+
+            if (selection && previousRange) {
+
+                selection.removeAllRanges();
+                selection.addRange(previousRange);
+
+            }
+        }
+    }
+
+
+    /* ----------------------------------------------
+       Modern clipboard support
+       ---------------------------------------------- */
+
+    async function copyText(text) {
+
+        if (
+            navigator.clipboard &&
+            window.isSecureContext
+        ) {
+
+            try {
+
+                await navigator.clipboard.writeText(text);
+
+                return true;
+
+            } catch (_) {
+
+                // Use fallback when clipboard access
+                // is unavailable or denied.
+
+            }
+        }
+
+        return fallbackCopy(text);
+    }
+
+
+/* Copy public article link */
+
+const copyArticleButton = document.getElementById(
+    'copy-article-link'
+);
+
+let linkResetTimer;
+
+copyArticleButton?.addEventListener('click', async () => {
+
+    clearTimeout(linkResetTimer);
+
+    const url = copyArticleButton.dataset.url;
+
+    const icon = copyArticleButton.querySelector('i');
+
+    const success = await copyText(url);
+
+    if (success) {
+
+        copyArticleButton.classList.add('copied');
+
+        copyArticleButton.title = 'Link copied!';
+
+        copyArticleButton.setAttribute(
+            'aria-label',
+            'Article link copied'
+        );
+
+        if (icon) {
+            icon.className = 'fas fa-check';
+        }
+
+        if (status) {
+            status.textContent =
+                'Article link copied to clipboard.';
+        }
+
+        if (typeof window.showNotification === 'function') {
+
+            window.showNotification(
+                'Article link copied!',
+                'success'
+            );
+        }
+
+    } else {
+
+        window.prompt(
+            'Copy this article link:',
+            url
+        );
+    }
+
+    linkResetTimer = setTimeout(() => {
+
+        copyArticleButton.classList.remove('copied');
+
+        copyArticleButton.title = 'Copy article link';
+
+        copyArticleButton.setAttribute(
+            'aria-label',
+            'Copy article link'
+        );
+
+        if (icon) {
+            icon.className = 'fas fa-link';
+        }
+
+    }, 2200);
+
+});
+
+    /* ----------------------------------------------
+       Create editor-style windows for all code blocks
+       ---------------------------------------------- */
+
+    article.querySelectorAll('pre').forEach(pre => {
+
+        if (pre.closest('.code-window')) return;
+
+        let code = pre.querySelector('code');
+
+        if (!code) {
+
+            code = document.createElement('code');
+
+            code.textContent = pre.textContent;
+
+            pre.replaceChildren(code);
+
+        }
+
+        const originalText = code.textContent;
+
+        const cleanCode = normalizeCode(originalText);
+
+        const language = detectLanguage(cleanCode, code);
+
+        code.textContent = cleanCode;
+
+
+        /* Create outer code window */
+
+        const windowBox = document.createElement('div');
+
+        windowBox.className = 'code-window';
+
+
+        /* Toolbar */
+
+        const toolbar = document.createElement('div');
+
+        toolbar.className = 'code-toolbar';
+
+
+        /* Left side: window dots and language */
+
+        const toolbarLeft = document.createElement('div');
+
+        toolbarLeft.className = 'code-toolbar-left';
+
+        const dots = document.createElement('div');
+
+        dots.className = 'code-dots';
+
+        dots.setAttribute('aria-hidden', 'true');
+
+        ['red', 'yellow', 'green'].forEach(color => {
+
+            const dot = document.createElement('span');
+
+            dot.className =
+                `code-dot code-dot-${color}`;
+
+            dots.appendChild(dot);
+
+        });
+
+        const languageLabel =
+            document.createElement('span');
+
+        languageLabel.className = 'code-language';
+
+        languageLabel.textContent = language;
+
+        toolbarLeft.append(dots, languageLabel);
+
+
+        /* Copy button */
+
+        const copyButton =
+            document.createElement('button');
+
+        copyButton.type = 'button';
+
+        copyButton.className = 'code-copy';
+
+        copyButton.setAttribute(
+            'aria-label',
+            `Copy ${language} code`
+        );
+
+        const copyIcon = document.createElement('i');
+
+        copyIcon.className = 'far fa-copy';
+
+        copyIcon.setAttribute('aria-hidden', 'true');
+
+        const copyLabel = document.createElement('span');
+
+        copyLabel.textContent = 'Copy';
+
+        copyButton.append(copyIcon, copyLabel);
+
+        let resetTimer;
+
+
+        /* Clipboard interaction */
+
+        copyButton.addEventListener('click', async () => {
+
+            clearTimeout(resetTimer);
+
+            const success = await copyText(
+                code.textContent
+            );
+
+            if (success) {
+
+                copyButton.classList.add('copied');
+
+                copyIcon.className = 'fas fa-check';
+
+                copyLabel.textContent = 'Copied!';
+
+                if (status) {
+                    status.textContent =
+                        'Code copied to clipboard.';
+                }
+
+            } else {
+
+                copyButton.classList.remove('copied');
+
+                copyIcon.className =
+                    'fas fa-exclamation-circle';
+
+                copyLabel.textContent = 'Select & copy';
+
+                const range = document.createRange();
+
+                range.selectNodeContents(code);
+
+                const selection = window.getSelection();
+
+                if (selection) {
+
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+
+                }
+
+                if (status) {
+                    status.textContent =
+                        'Automatic copy failed. Code selected for manual copying.';
+                }
+            }
+
+            resetTimer = setTimeout(() => {
+
+                copyButton.classList.remove('copied');
+
+                copyIcon.className = 'far fa-copy';
+
+                copyLabel.textContent = 'Copy';
+
+            }, 2200);
+        });
+
+
+        /* Make scrollable code keyboard accessible */
+
+        pre.tabIndex = 0;
+
+        pre.setAttribute(
+            'aria-label',
+            `${language} code example`
+        );
+
+
+        /* Assemble the complete code window */
+
+        toolbar.append(toolbarLeft, copyButton);
+
+        pre.parentNode.insertBefore(windowBox, pre);
+
+        windowBox.append(toolbar, pre);
+
+    });
+
+})();
+
+</script>
+
 {% endblock %}

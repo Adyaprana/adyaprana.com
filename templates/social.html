@@ -1,182 +1,842 @@
+
 {% extends "base.html" %}
 
-{% block title %}Social Media - adyaprana.com{% endblock %}
+{% block title %}Social & Blog | Adyaprana.com{% endblock %}
+
+{% block page_styles %}
+
+<style>
+
+/* ==========================================
+   ADYAPRANA.COM 2.0
+   Compact Social & Blog Experience
+   ========================================== */
+
+body #site-main > .activity-page {
+    position: relative;
+
+    min-height: 0;
+    padding: 110px 0 40px;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 0%,
+            rgba(139, 92, 246, 0.10),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 0% 10%,
+            rgba(59, 130, 246, 0.08),
+            transparent 45%
+        ),
+        var(--bg-primary);
+}
+
+.activity-page .activity-container {
+    width: 100%;
+    max-width: 1160px;
+
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 32px);
+}
+
+
+/* ==========================================
+   1. COMPACT PAGE HEADER
+   ========================================== */
+
+.activity-page .activity-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-bottom: 26px;
+}
+
+.activity-page .activity-intro {
+    min-width: 0;
+}
+
+.activity-page .activity-label {
+    display: inline-block;
+
+    margin-bottom: 7px;
+
+    color: var(--link-color);
+
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.activity-page .activity-title {
+    margin: 0 0 8px;
+
+    color: var(--text-primary);
+
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.05em;
+}
+
+.activity-page .activity-description {
+    max-width: 520px;
+
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 0.88rem;
+    line-height: 1.65;
+    text-align: left;
+}
+
+
+/* ==========================================
+   2. LIQUID GLASS SEGMENTED NAVIGATION
+   ========================================== */
+
+.activity-page .activity-tabs {
+    display: inline-flex;
+    align-items: center;
+
+    flex-shrink: 0;
+    gap: 4px;
+    padding: 4px;
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 999px;
+
+    background-color: var(--glass-bg-strong);
+    background-image: var(--glass-gradient);
+
+    -webkit-backdrop-filter:
+        blur(24px) saturate(170%);
+
+    backdrop-filter:
+        blur(24px) saturate(170%);
+
+    box-shadow:
+        inset 0 1px 2px var(--glass-highlight),
+        inset 0 -1px 1px var(--glass-edge),
+        var(--shadow-md);
+}
+
+.activity-page .activity-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-width: 95px;
+    min-height: 44px;
+    padding: 8px 16px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    transition:
+        background 200ms ease,
+        color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.activity-page .activity-tab:hover {
+    color: var(--text-primary);
+    background: var(--glass-highlight-soft);
+}
+
+.activity-page .activity-tab.active {
+    color: var(--link-color);
+
+    background: linear-gradient(
+        145deg,
+        rgba(59, 130, 246, 0.20),
+        rgba(139, 92, 246, 0.12)
+    );
+
+    border-color: rgba(59, 130, 246, 0.25);
+
+    box-shadow:
+        inset 0 1px 2px var(--glass-highlight),
+        0 3px 10px rgba(59, 130, 246, 0.08);
+}
+
+
+/* ==========================================
+   3. DESKTOP PLAYING CARD GRID
+   ========================================== */
+
+.activity-page .activity-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: 16px;
+}
+
+.activity-page .activity-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 7px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+
+    background-color: var(--bg-secondary);
+
+    background-image: linear-gradient(
+        150deg,
+        var(--glass-highlight-soft),
+        transparent 45%,
+        var(--glass-highlight-soft)
+    );
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        inset 0 -1px 1px var(--glass-edge),
+        var(--shadow-md);
+
+    transition:
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+@media (hover: hover) {
+
+    .activity-page .activity-card:hover {
+        border-color: var(--glass-border-bright);
+
+        box-shadow:
+            inset 0 1px 2px var(--glass-highlight),
+            var(--shadow-lg);
+    }
+}
+
+
+/* ==========================================
+   4. ORIGINAL POST IMAGES
+   ========================================== */
+
+.activity-page .activity-media {
+    position: relative;
+
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+
+    background-color: var(--bg-primary);
+}
+
+body .activity-page .activity-media img {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: 100%;
+
+    margin: 0;
+
+    object-fit: contain !important;
+    object-position: center;
+
+    border-radius: inherit;
+}
+
+.activity-page .activity-media:focus-visible {
+    outline-offset: -4px;
+}
+
+
+/* ==========================================
+   5. POST CAPTION
+   ========================================== */
+
+.activity-page .activity-caption {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 8px;
+    padding: 12px 9px 9px;
+}
+
+body .activity-page .activity-caption p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 0.84rem;
+    line-height: 1.65;
+    font-weight: 400;
+
+    text-align: left;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere !important;
+    hyphens: none;
+}
+
+
+/* ==========================================
+   6. INTEGRATED BLOG CARD STYLING
+   ========================================== */
+
+.activity-page .activity-blog-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.activity-page .activity-blog-card .activity-media {
+    aspect-ratio: 16 / 10;
+}
+
+.activity-page .activity-blog-category {
+    color: var(--link-color);
+
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.activity-page .activity-blog-title {
+    margin: 0;
+
+    font-size: 1.05rem;
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+}
+
+.activity-page .activity-blog-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.activity-page .activity-blog-title a:hover {
+    color: var(--link-color);
+}
+
+.activity-page .activity-read-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 44px;
+    padding: 8px 14px;
+
+    margin-top: auto;
+
+    color: var(--text-primary);
+
+    font-size: 0.78rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+
+    background-color: var(--glass-bg);
+    background-image: var(--glass-gradient);
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight);
+}
+
+.activity-page .activity-read-link:hover {
+    border-color: var(--glass-border-bright);
+    color: var(--link-color);
+}
+
+
+/* ==========================================
+   7. EMPTY STATE
+   ========================================== */
+
+.activity-page .activity-empty {
+    grid-column: 1 / -1;
+
+    padding: 24px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+}
+
+
+/* ==========================================
+   8. TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 1000px) {
+
+    .activity-page .activity-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 14px;
+    }
+
+    .activity-page .activity-blog-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+
+    body #site-main > .activity-page {
+        padding: 96px 0 30px;
+    }
+
+    .activity-page .activity-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .activity-page .activity-header {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+}
+
+
+/* ==========================================
+   9. MOBILE HORIZONTAL CARDS
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    body #site-main > .activity-page {
+        padding:
+            calc(85px + env(safe-area-inset-top, 0px))
+            0
+            26px;
+    }
+
+    .activity-page .activity-container {
+        padding-inline: 13px;
+    }
+
+    .activity-page .activity-title {
+        font-size: 1.8rem;
+        letter-spacing: -0.045em;
+    }
+
+    .activity-page .activity-description {
+        font-size: 0.84rem;
+    }
+
+    .activity-page .activity-label {
+        font-size: 0.65rem;
+    }
+
+    .activity-page .activity-tabs {
+        width: 100%;
+    }
+
+    .activity-page .activity-tab {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .activity-page .activity-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+    }
+
+    .activity-page .activity-card {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 36%)
+            minmax(0, 1fr);
+
+        align-items: start;
+
+        gap: 0;
+        padding: 6px;
+
+        border-radius: 16px;
+    }
+
+    .activity-page .activity-media {
+        width: 100%;
+
+        aspect-ratio: 4 / 5;
+
+        border-radius: 11px;
+    }
+
+    .activity-page .activity-caption {
+        min-width: 0;
+        padding: 8px 8px 8px 12px;
+    }
+
+    body .activity-page .activity-caption p {
+        font-size: 0.83rem;
+        line-height: 1.6;
+    }
+
+    /* Text-only posts */
+
+    .activity-page .activity-card:not(:has(.activity-media))
+    .activity-caption {
+        grid-column: 1 / -1;
+    }
+
+    /* Blog articles remain vertical for readability */
+
+    .activity-page .activity-blog-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .activity-page .activity-blog-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .activity-page .activity-blog-card .activity-media {
+        aspect-ratio: 16 / 9;
+    }
+
+    .activity-page .activity-blog-card .activity-caption {
+        padding: 12px;
+    }
+}
+
+
+/* ==========================================
+   10. SMALL SMARTPHONES
+   ========================================== */
+
+@media (max-width: 360px) {
+
+    .activity-page .activity-container {
+        padding-inline: 10px;
+    }
+
+    .activity-page .activity-card {
+        grid-template-columns:
+            minmax(0, 34%)
+            minmax(0, 1fr);
+    }
+
+    .activity-page .activity-caption {
+        padding: 7px 6px 7px 9px;
+    }
+
+    .activity-page .activity-title {
+        font-size: 1.65rem;
+    }
+}
+
+
+/* ==========================================
+   11. ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .activity-page *,
+    .activity-page *::before,
+    .activity-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+
+    .activity-page .activity-tabs {
+        background: var(--bg-secondary);
+
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .activity-page .activity-card {
+        background: var(--bg-secondary);
+    }
+}
+
+</style>
+
+{% endblock %}
+
 
 {% block content %}
-<!-- Social Hero Section -->
-<section class="social-hero">
-    <div class="container">
-        <div class="social-hero-content" data-aos="fade-up">
-            <h1 class="social-hero-title">Social Media</h1>
-            <p class="social-hero-subtitle">
-                Follow my journey, insights, and updates across different platforms
-            </p>
-            <div class="social-stats">
-                <div class="social-stat">
-                    <div class="stat-number">2.5K</div>
-                    <div class="stat-label">Followers</div>
-                </div>
-                <div class="social-stat">
-                    <div class="stat-number">150</div>
-                    <div class="stat-label">Posts</div>
-                </div>
-                <div class="social-stat">
-                    <div class="stat-number">5.2K</div>
-                    <div class="stat-label">Engagement</div>
-                </div>
+
+{% set blog_available = blog_posts is defined %}
+
+{% set active_view =
+    'blog'
+    if blog_available and request.args.get('view') == 'blog'
+    else 'posts'
+%}
+
+<section class="activity-page">
+
+    <div class="activity-container">
+
+        <!-- Page heading -->
+
+        <header class="activity-header">
+
+            <div class="activity-intro">
+
+                <span class="activity-label">
+                    My Activity
+                </span>
+
+                <h1 class="activity-title">
+                    Beyond the code.
+                </h1>
+
+                <p class="activity-description">
+                    Experiences, updates, ideas and articles.
+                </p>
+
             </div>
-        </div>
-    </div>
-</section>
 
-<!-- Social Posts Section -->
-<section class="social-posts-section">
-    <div class="container">
-        <!-- Platform Filter -->
-        <div class="platform-filter" data-aos="fade-up">
-            <button class="filter-btn active" data-platform="all">All Platforms</button>
-            <button class="filter-btn" data-platform="LinkedIn">
-                <i class="fab fa-linkedin"></i>
-                LinkedIn
-            </button>
-            <button class="filter-btn" data-platform="Twitter">
-                <i class="fab fa-twitter"></i>
-                Twitter
-            </button>
-            <button class="filter-btn" data-platform="Instagram">
-                <i class="fab fa-instagram"></i>
-                Instagram
-            </button>
-            <button class="filter-btn" data-platform="GitHub">
-                <i class="fab fa-github"></i>
-                GitHub
-            </button>
-        </div>
+            <!-- Liquid Glass navigation -->
 
-        <!-- Social Posts Grid -->
-        <div class="social-posts-grid">
+            <nav class="activity-tabs"
+                 aria-label="Activity navigation">
+
+                <a href="{{ url_for('social') }}"
+                   class="activity-tab {% if active_view == 'posts' %}active{% endif %}"
+                   {% if active_view == 'posts' %}
+                   aria-current="page"
+                   {% endif %}>
+
+                    <i class="fas fa-images"
+                       aria-hidden="true"></i>
+
+                    Posts
+
+                </a>
+
+                <a href="{{ url_for('social', view='blog') if blog_available else url_for('blog') }}"
+                   class="activity-tab {% if active_view == 'blog' %}active{% endif %}"
+                   {% if active_view == 'blog' %}
+                   aria-current="page"
+                   {% endif %}>
+
+                    <i class="fas fa-book-open"
+                       aria-hidden="true"></i>
+
+                    Blog
+
+                </a>
+
+            </nav>
+
+        </header>
+
+
+        {% if active_view == 'posts' %}
+
+        <!-- ==================================
+             ORIGINAL SOCIAL POSTS
+             Images and captions only
+             ================================== -->
+
+        <div class="activity-grid"
+             aria-label="Social media posts">
+
             {% for post in posts %}
-            <article class="social-post-card" data-platform="{{ post.platform }}" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
-                <div class="social-post-header">
-                    <div class="platform-info">
-                        <div class="platform-icon {{ post.platform.lower() }}">
-                            {% if post.platform == 'LinkedIn' %}
-                            <i class="fab fa-linkedin"></i>
-                            {% elif post.platform == 'Twitter' %}
-                            <i class="fab fa-twitter"></i>
-                            {% elif post.platform == 'Instagram' %}
-                            <i class="fab fa-instagram"></i>
-                            {% elif post.platform == 'GitHub' %}
-                            <i class="fab fa-github"></i>
-                            {% endif %}
-                        </div>
-                        <div class="platform-details">
-                            <span class="platform-name">{{ post.platform }}</span>
-                            <span class="post-date">{{ post.date }}</span>
-                        </div>
-                    </div>
-                    <a href="{{ post.link }}" target="_blank" class="external-link">
-                        <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
+
+            <article class="activity-card">
 
                 {% if post.image %}
-                <div class="social-post-image">
-                    <img src="{{ url_for('static', filename='images/' ~ post.image.split('/')[-1]) }}" alt="Image for post {{ post.id }}">     
-                </div>
+
+                    {% if post.link %}
+
+                    <a href="{{ post.link }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="activity-media"
+                       aria-label="Open original {{ post.platform }} post in a new tab">
+
+                        <img
+                            src="{{ url_for('static', filename=post.image) }}"
+                            alt="{{ post.platform }} post image"
+                            loading="lazy"
+                            decoding="async">
+
+                    </a>
+
+                    {% else %}
+
+                    <div class="activity-media">
+
+                        <img
+                            src="{{ url_for('static', filename=post.image) }}"
+                            alt="{{ post.platform }} post image"
+                            loading="lazy"
+                            decoding="async">
+
+                    </div>
+
+                    {% endif %}
+
                 {% endif %}
 
-                <div class="social-post-content">
-                    <p class="social-post-text">{{ post.content }}</p>
+                <div class="activity-caption">
+
+                    <p>{{ post.content }}</p>
+
                 </div>
 
-                <div class="social-post-stats">
-                    <div class="stat-item">
-                        <i class="fas fa-heart"></i>
-                        <span>{{ post.likes }}</span>
-                    </div>
-                    <div class="stat-item">
-                        <i class="fas fa-comment"></i>
-                        <span>{{ post.comments }}</span>
-                    </div>
-                    <div class="stat-item">
-                        <i class="fas fa-share"></i>
-                        <span>{{ post.shares }}</span>
-                    </div>
-                </div>
-
-                <div class="social-post-actions">
-                    <button class="action-btn">
-                        <i class="fas fa-heart"></i>
-                        Like
-                    </button>
-                    <button class="action-btn">
-                        <i class="fas fa-comment"></i>
-                        Comment
-                    </button>
-                    <button class="action-btn">
-                        <i class="fas fa-share"></i>
-                        Share
-                    </button>
-                </div>
             </article>
-            {% endfor %}
-        </div>
 
-        <!-- Load More Button -->
-        <div class="load-more-section" data-aos="fade-up">
-            <button class="btn btn-outline load-more-btn">
-                <i class="fas fa-plus"></i>
-                Load More Posts
-            </button>
-        </div>
+            {% else %}
 
-        <!-- Social Links -->
-        <div class="social-links-section" data-aos="fade-up">
-            <h3>Connect With Me</h3>
-            <div class="social-links-grid">
-                <a href="https://www.linkedin.com/in/adyaprana21/" target="_blank" class="social-link-card linkedin">
-                    <div class="social-link-icon">
-                        <i class="fab fa-linkedin"></i>
-                    </div>
-                    <div class="social-link-info">
-                        <h4>LinkedIn</h4>
-                        <p>Professional updates and insights</p>
-                        <span class="follower-count">1.2K followers</span>
-                    </div>
-                </a>
-                <a href="https://twitter.com/adyaprana21" target="_blank" class="social-link-card twitter">
-                    <div class="social-link-icon">
-                        <i class="fab fa-twitter"></i>
-                    </div>
-                    <div class="social-link-info">
-                        <h4>Twitter</h4>
-                        <p>Quick thoughts and tech tips</p>
-                        <span class="follower-count">850 followers</span>
-                    </div>
-                </a>
-                <a href="https://www.instagram.com/tensor_photos/" target="_blank" class="social-link-card instagram">
-                    <div class="social-link-icon">
-                        <i class="fab fa-instagram"></i>
-                    </div>
-                    <div class="social-link-info">
-                        <h4>Instagram</h4>
-                        <p>Behind the scenes coding life</p>
-                        <span class="follower-count">650 followers</span>
-                    </div>
-                </a>
-                <a href="https://github.com/Adyaprana" target="_blank" class="social-link-card github">
-                    <div class="social-link-icon">
-                        <i class="fab fa-github"></i>
-                    </div>
-                    <div class="social-link-info">
-                        <h4>GitHub</h4>
-                        <p>Open source projects and code</p>
-                        <span class="follower-count">89 followers</span>
-                    </div>
-                </a>
+            <div class="activity-empty">
+
+                <p>No posts available.</p>
+
             </div>
+
+            {% endfor %}
+
         </div>
+
+
+        {% else %}
+
+        <!-- ==================================
+             INTEGRATED BLOG
+             Uses existing Flask blog data
+             ================================== -->
+
+        <div class="activity-blog-grid"
+             aria-label="Blog articles">
+
+            {% for article in blog_posts %}
+
+            <article class="activity-card activity-blog-card">
+
+                {% if article.image %}
+
+                <a href="{{ url_for('blog_post', post_id=article.id) }}"
+                   class="activity-media"
+                   aria-label="Read {{ article.title }}">
+
+                    <img
+                        src="{{ url_for('static', filename=article.image) }}"
+                        alt="{{ article.title }}"
+                        loading="lazy"
+                        decoding="async">
+
+                </a>
+
+                {% endif %}
+
+                <div class="activity-caption">
+
+                    {% if article.category %}
+
+                    <span class="activity-blog-category">
+
+                        {{ article.category }}
+
+                    </span>
+
+                    {% endif %}
+
+                    <h2 class="activity-blog-title">
+
+                        <a href="{{ url_for('blog_post', post_id=article.id) }}">
+
+                            {{ article.title }}
+
+                        </a>
+
+                    </h2>
+
+                    <p>{{ article.excerpt }}</p>
+
+                    <a href="{{ url_for('blog_post', post_id=article.id) }}"
+                       class="activity-read-link">
+
+                        Read Article
+
+                        <i class="fas fa-arrow-right"
+                           aria-hidden="true"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <div class="activity-empty">
+
+                <p>No articles available.</p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
     </div>
+
 </section>
+
 {% endblock %}

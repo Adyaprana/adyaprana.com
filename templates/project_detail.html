@@ -1,363 +1,2247 @@
+
 {% extends "base.html" %}
 
-{% block title %}{{ project.title }} - Project Details-adyaprana.com{% endblock %}
+{% block title %}{{ project.title }} | Adyaprana.com{% endblock %}
+
+
+{% block page_styles %}
+
+<style>
+
+/* =====================================================
+   ADYAPRANA.COM 2.0
+   Premium Project Case Study
+   Compact | Liquid Glass | Responsive
+   ===================================================== */
+
+
+/* =====================================================
+   01. PAGE FOUNDATION
+   ===================================================== */
+
+body #site-main > .case-page {
+    position: relative;
+
+    min-height: 0;
+    height: auto;
+
+    margin: 0;
+    padding: 96px 0 32px;
+
+    background:
+        radial-gradient(
+            ellipse at 95% 0%,
+            rgba(139, 92, 246, 0.10),
+            transparent 32%
+        ),
+        radial-gradient(
+            ellipse at 0% 5%,
+            rgba(59, 130, 246, 0.07),
+            transparent 32%
+        ),
+        var(--bg-primary);
+}
+
+.case-page .case-shell {
+    width: 100%;
+    max-width: 1080px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding-inline: clamp(16px, 4vw, 28px);
+}
+
+.case-page .case-section {
+    margin-top: 28px;
+    min-width: 0;
+}
+
+body .case-page .case-section-title {
+    margin: 0 0 14px;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: -0.035em;
+
+    text-align: left;
+}
+
+body .case-page .case-description {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.75;
+
+    text-align: left;
+    overflow-wrap: break-word;
+    hyphens: none;
+}
+
+
+/* =====================================================
+   02. SHARED LIQUID GLASS CONTROLS
+   ===================================================== */
+
+.case-page .case-button,
+.case-viewer .case-viewer-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 14px;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    background-color: var(--glass-bg-strong);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 999px;
+
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    backdrop-filter: blur(18px) saturate(165%);
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        inset 0 -1px 1px var(--glass-edge),
+        var(--shadow-sm);
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        color 180ms ease;
+}
+
+.case-page .case-button:hover,
+.case-viewer .case-viewer-button:hover {
+    color: var(--link-color);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+.case-page .case-button-primary {
+    color: #ffffff;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(17, 24, 39, 0.08),
+            rgba(17, 24, 39, 0.28)
+        ),
+        var(--gradient-primary);
+
+    border-color: rgba(255, 255, 255, 0.32);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.40),
+        0 5px 18px rgba(59, 130, 246, 0.15);
+}
+
+.case-page .case-button-primary:hover {
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   03. COMPACT PROJECT HEADER
+   ===================================================== */
+
+.case-page .case-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.case-page .case-top-label {
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.case-page .case-header {
+    margin-bottom: 20px;
+}
+
+.case-page .case-category {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--link-color);
+
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+body .case-page .case-title {
+    margin: 0 0 10px;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-size: clamp(23px, 3.2vw, 32px);
+    font-weight: 700;
+    line-height: 1.23;
+    letter-spacing: -0.04em;
+
+    text-align: left;
+    hyphens: none;
+}
+
+.case-page .case-summary {
+    max-width: 800px;
+}
+
+.case-page .case-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px 14px;
+    margin-top: 14px;
+}
+
+.case-page .case-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.case-page .case-meta-item i {
+    color: var(--link-color);
+}
+
+.case-page .case-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+    padding: 5px 10px;
+
+    color: var(--purple-text);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    background: rgba(139, 92, 246, 0.10);
+
+    border: 1px solid rgba(139, 92, 246, 0.20);
+    border-radius: 999px;
+}
+
+.case-page .case-status-live {
+    color: var(--status-green);
+
+    background: rgba(34, 197, 94, 0.08);
+    border-color: rgba(34, 197, 94, 0.22);
+}
+
+.case-page .case-status-dot {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: currentColor;
+}
+
+
+/* =====================================================
+   04. PROJECT OVERVIEW PANEL
+   ===================================================== */
+
+.case-page .case-overview {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 18px;
+    padding: 10px;
+
+    background-color: var(--bg-secondary);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 20px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        inset 0 -1px 1px var(--glass-edge),
+        var(--shadow-md);
+}
+
+.case-page .case-visual {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.case-page .case-cover {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    aspect-ratio: 16 / 10;
+    max-height: 270px;
+
+    overflow: hidden;
+
+    background: var(--bg-primary);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 13px;
+}
+
+body .case-page .case-cover img {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+
+    object-fit: contain !important;
+    object-position: center;
+}
+
+.case-page .case-image-expand {
+    position: absolute;
+
+    right: 9px;
+    bottom: 9px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    color: var(--text-primary);
+    font-size: 12px;
+
+    background-color: var(--glass-bg-strong);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 10px;
+
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        var(--shadow-sm);
+}
+
+.case-page .case-project-links {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+.case-page .case-project-links .case-button {
+    flex: 1 1 auto;
+
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 8px 10px;
+    font-size: 11px;
+}
+
+.case-page .case-overview-content {
+    min-width: 0;
+    padding: 8px 10px 8px 0;
+}
+
+body .case-page .case-overview-title {
+    margin: 0 0 10px;
+
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+}
+
+
+/* =====================================================
+   05. TECHNOLOGY STACK
+   ===================================================== */
+
+.case-page .case-technology {
+    margin-top: 17px;
+    padding-top: 15px;
+
+    border-top: 1px solid var(--glass-border);
+}
+
+.case-page .case-small-label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.case-page .case-tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+.case-page .case-tech-tag {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+    padding: 5px 10px;
+
+    color: var(--link-color);
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    background: rgba(59, 130, 246, 0.07);
+
+    border: 1px solid rgba(59, 130, 246, 0.18);
+    border-radius: 999px;
+
+    overflow-wrap: anywhere;
+}
+
+.case-page .case-tech-tag i {
+    font-size: 9px;
+}
+
+
+/* =====================================================
+   06. COMPACT FEATURE GRID
+   ===================================================== */
+
+.case-page .case-features {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+.case-page .case-feature {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    min-width: 0;
+
+    padding: 11px 13px;
+
+    background-color: var(--bg-secondary);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight-soft);
+}
+
+.case-page .case-feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+
+    color: var(--link-color);
+    font-size: 11px;
+
+    background-color: rgba(59, 130, 246, 0.10);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid rgba(59, 130, 246, 0.18);
+    border-radius: 9px;
+}
+
+.case-page .case-feature-text {
+    min-width: 0;
+
+    color: var(--text-primary);
+
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+
+/* =====================================================
+   07. PROJECT SCREENSHOT GALLERY
+   ===================================================== */
+
+.case-page .case-gallery-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 11px;
+}
+
+.case-page .case-gallery-card {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    aspect-ratio: 16 / 10;
+
+    padding: 5px;
+
+    overflow: hidden;
+
+    background-color: var(--bg-secondary);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 13px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        var(--shadow-sm);
+
+    transition:
+        box-shadow 180ms ease,
+        border-color 180ms ease;
+}
+
+.case-page .case-gallery-card:hover {
+    border-color: var(--glass-border-bright);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+body .case-page .case-gallery-card img {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+
+    object-fit: contain !important;
+    object-position: center;
+
+    background: var(--bg-primary);
+    border-radius: 8px;
+}
+
+
+/* =====================================================
+   08. CHALLENGES & PROJECT IMPACT
+   ===================================================== */
+
+.case-page .case-insights {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.case-page .case-insight-card {
+    min-width: 0;
+
+    padding: 17px;
+
+    background-color: var(--bg-secondary);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight-soft),
+        var(--shadow-sm);
+}
+
+.case-page .case-insight-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+    margin-bottom: 11px;
+}
+
+.case-page .case-insight-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    color: var(--purple-text);
+
+    background-color: rgba(139, 92, 246, 0.09);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+}
+
+body .case-page .case-insight-title {
+    margin: 0;
+
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+
+body .case-page .case-insight-card p {
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+
+/* =====================================================
+   09. RELATED PROJECTS
+   ===================================================== */
+
+.case-page .case-related-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.case-page .case-related-card {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    min-width: 0;
+
+    padding: 8px;
+
+    color: var(--text-primary);
+    text-decoration: none;
+
+    background-color: var(--bg-secondary);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight-soft),
+        var(--shadow-sm);
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.case-page .case-related-card:hover {
+    color: var(--text-primary);
+    border-color: var(--glass-border-bright);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+.case-page .case-related-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 108px;
+    min-width: 108px;
+    height: 85px;
+
+    overflow: hidden;
+
+    background: var(--bg-primary);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 9px;
+}
+
+body .case-page .case-related-image img {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    object-fit: contain !important;
+}
+
+.case-page .case-related-text {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 5px;
+}
+
+.case-page .case-related-category {
+    color: var(--link-color);
+
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+body .case-page .case-related-title {
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+
+    text-align: left;
+}
+
+.case-page .case-related-arrow {
+    flex-shrink: 0;
+
+    color: var(--link-color);
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   10. COMPACT CONTACT CTA
+   ===================================================== */
+
+.case-page .case-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+    margin-top: 28px;
+    padding: 17px 19px;
+
+    background-color: var(--bg-secondary);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 17px;
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        var(--shadow-sm);
+}
+
+body .case-page .case-contact-title {
+    margin: 0 0 5px;
+
+    font-size: 16px;
+    font-weight: 650;
+}
+
+body .case-page .case-contact-text {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+.case-page .case-contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+
+/* =====================================================
+   11. FULL-VIEWPORT IMAGE VIEWER
+   Native accessible dialog
+   ===================================================== */
+
+html.case-viewer-open {
+    overflow: hidden !important;
+}
+
+body .case-viewer {
+    position: fixed;
+
+    inset: 0;
+
+    width: min(1100px, calc(100% - 32px));
+    max-width: calc(100% - 32px) !important;
+
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    overflow: auto;
+
+    color: var(--text-primary);
+
+    background-color: var(--bg-primary);
+    background-image: var(--glass-gradient);
+
+    border: 1px solid var(--glass-border-bright);
+    border-radius: 20px;
+
+    box-shadow: var(--glass-shadow);
+}
+
+.case-viewer:not([open]) {
+    display: none;
+}
+
+.case-viewer::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+.case-viewer .case-viewer-shell {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 10px;
+
+    padding: 12px;
+}
+
+
+/* Viewer toolbar */
+
+.case-viewer .case-viewer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.case-viewer .case-viewer-title {
+    min-width: 0;
+
+    color: var(--text-primary);
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.case-viewer .case-viewer-close {
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+
+/* Viewer image */
+
+.case-viewer .case-viewer-image-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 120px;
+
+    overflow: hidden;
+
+    background: #111827;
+
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+}
+
+body .case-viewer .case-viewer-image {
+    display: block;
+
+    width: auto !important;
+    height: auto !important;
+
+    max-width: 100% !important;
+
+    max-height: 70vh;
+    max-height: 70dvh;
+
+    margin: 0 auto !important;
+
+    object-fit: contain !important;
+}
+
+
+/* Viewer bottom controls */
+
+.case-viewer .case-viewer-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.case-viewer .case-viewer-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.case-viewer .case-viewer-nav {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+.case-viewer .case-viewer-count {
+    min-width: 55px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   12. TABLET RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 850px) {
+
+    .case-page .case-overview {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .case-page .case-cover {
+        max-height: 300px;
+    }
+
+    .case-page .case-overview-content {
+        padding: 6px 8px 10px;
+    }
+
+    .case-page .case-related-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-page .case-insights {
+        gap: 10px;
+    }
+}
+
+
+/* =====================================================
+   13. MOBILE RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    body #site-main > .case-page {
+        padding:
+            calc(85px + env(safe-area-inset-top, 0px))
+            0
+            24px;
+    }
+
+    .case-page .case-shell {
+        padding-inline: 14px;
+    }
+
+    .case-page .case-topbar {
+        margin-bottom: 16px;
+    }
+
+    .case-page .case-top-label {
+        font-size: 9px;
+    }
+
+    .case-page .case-button {
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    body .case-page .case-title {
+        font-size: 23px;
+        line-height: 1.25;
+    }
+
+    body .case-page .case-description {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .case-page .case-header {
+        margin-bottom: 16px;
+    }
+
+    .case-page .case-meta {
+        margin-top: 12px;
+        gap: 7px 12px;
+    }
+
+    .case-page .case-meta-item {
+        font-size: 11px;
+    }
+
+    .case-page .case-overview {
+        padding: 7px;
+        border-radius: 16px;
+    }
+
+    .case-page .case-cover {
+        max-height: 210px;
+        border-radius: 10px;
+    }
+
+    .case-page .case-project-links {
+        gap: 6px;
+    }
+
+    .case-page .case-project-links .case-button {
+        min-height: 44px;
+        font-size: 11px;
+    }
+
+    .case-page .case-overview-content {
+        padding: 8px 6px 10px;
+    }
+
+    .case-page .case-technology {
+        margin-top: 13px;
+        padding-top: 12px;
+    }
+
+    .case-page .case-section {
+        margin-top: 24px;
+    }
+
+    body .case-page .case-section-title {
+        font-size: 18px;
+        margin-bottom: 11px;
+    }
+
+    .case-page .case-features {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+    }
+
+    .case-page .case-feature {
+        padding: 9px 11px;
+    }
+
+    .case-page .case-feature-text {
+        font-size: 12px;
+    }
+
+    .case-page .case-gallery-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+    }
+
+    .case-page .case-gallery-card {
+        padding: 4px;
+        border-radius: 10px;
+    }
+
+    .case-page .case-image-expand {
+        width: 28px;
+        height: 28px;
+
+        right: 6px;
+        bottom: 6px;
+
+        font-size: 10px;
+        border-radius: 8px;
+    }
+
+    .case-page .case-insights {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-page .case-insight-card {
+        padding: 14px;
+    }
+
+    .case-page .case-related-image {
+        width: 85px;
+        min-width: 85px;
+        height: 70px;
+    }
+
+    .case-page .case-related-card {
+        gap: 9px;
+    }
+
+    .case-page .case-contact {
+        margin-top: 24px;
+        padding: 14px;
+    }
+
+    .case-page .case-contact-actions {
+        width: 100%;
+    }
+
+    .case-page .case-contact-actions .case-button {
+        flex: 1 1 auto;
+    }
+
+    /* Mobile image viewer */
+
+    body .case-viewer {
+        width: calc(100% - 16px);
+
+        max-width: calc(100% - 16px) !important;
+
+        max-height: calc(100dvh - 20px);
+
+        border-radius: 15px;
+    }
+
+    .case-viewer .case-viewer-shell {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    body .case-viewer .case-viewer-image {
+        max-height: 65dvh;
+    }
+
+    .case-viewer .case-viewer-title {
+        font-size: 11px;
+    }
+
+    .case-viewer .case-viewer-button {
+        min-height: 44px;
+        font-size: 11px;
+    }
+
+    .case-viewer .case-viewer-close,
+    .case-viewer .case-viewer-nav {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+/* Small smartphones */
+
+@media (max-width: 360px) {
+
+    .case-page .case-shell {
+        padding-inline: 10px;
+    }
+
+    body .case-page .case-title {
+        font-size: 21px;
+    }
+
+    .case-page .case-top-label {
+        display: none;
+    }
+
+    .case-page .case-project-links {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-page .case-related-image {
+        width: 72px;
+        min-width: 72px;
+    }
+}
+
+
+/* =====================================================
+   14. ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .case-page *,
+    .case-page *::before,
+    .case-page *::after,
+    .case-viewer * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+
+    .case-page .case-button,
+    .case-page .case-overview,
+    .case-page .case-image-expand,
+    .case-viewer,
+    .case-viewer .case-viewer-button {
+        background: var(--bg-secondary);
+
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .case-viewer::backdrop {
+        background: rgba(0, 0, 0, 0.90);
+
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/* END — PREMIUM PROJECT DESIGN */
+
+</style>
+
+{% endblock %}
+
+
 
 {% block content %}
-<!-- Project Hero Section -->
-<section class="project-detail-hero">
-    <div class="container">
-        <div class="project-hero-content" data-aos="fade-up">
-            <div class="project-breadcrumb">
-                <a href="{{ url_for('index') }}#projects" class="back-link">
-                    <i class="fas fa-arrow-left"></i>
-                    Back to Projects
-                </a>
-                <span class="project-category">{{ project.category }}</span>
-            </div>
-            <h1 class="project-hero-title">{{ project.title }}</h1>
-            <p class="project-hero-subtitle">{{ project.summary }}</p>
-            <div class="project-status-info">
-                <span class="status-badge status-{{ project.status.lower() }}">{{ project.status }}</span>
-                <span class="client-info">{{ project.client }}</span>
-                <span class="project-timeline">{{ project.timeline }}</span>
-            </div>
-        </div>
-    </div>
-</section>
 
-<!-- Project Overview -->
-<section class="project-overview">
-    <div class="container">
-        <div class="project-overview-grid">
-            <!-- Main Image -->
-            <div class="project-main-image" data-aos="fade-right">
-             <img src="{{ url_for('static', filename=project.image.split('static/')[-1]) }}" alt="{{ project.title }} Main Image">
+
+{# Validate existing project URLs before displaying buttons #}
+
+{% macro project_link(url, label, icon, primary=false) %}
+
+    {% if url and url.startswith('https://') and '*' not in url %}
+
+    <a href="{{ url }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="case-button{% if primary %} case-button-primary{% endif %}">
+
+        <i class="{{ icon }}"
+           aria-hidden="true"></i>
+
+        {{ label }}
+
+    </a>
+
+    {% endif %}
+
+{% endmacro %}
 
 
 
+<section class="case-page">
 
-                <div class="project-actions">
-                    <a href="{{ project.live_url }}" target="_blank" class="btn btn-primary">
-                        <i class="fas fa-external-link-alt"></i>
-                        Live Demo
-                    </a>
-                    <a href="{{ project.github_url }}" target="_blank" class="btn btn-outline">
-                        <i class="fab fa-github"></i>
-                        View Code
-                    </a>
-                    <a href="{{ project.video_url }}" target="_blank" class="btn btn-outline">
-                        <i class="fas fa-play"></i>
-                        Watch Demo
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project Info -->
-            <div class="project-info" data-aos="fade-left">
-                <div class="project-info-card">
-                    <h3>Project Overview</h3>
-                    <p class="project-description">{{ project.description }}</p>
-                    
-                    <div class="project-details-grid">
-                        <div class="detail-item">
-                            <i class="fas fa-calendar"></i>
-                            <div>
-                                <strong>Timeline</strong>
-                                <span>{{ project.timeline }}</span>
-                            </div>
-                        </div>
-                        <div class="detail-item">
-                            <i class="fas fa-building"></i>
-                            <div>
-                                <strong>Client</strong>
-                                <span>{{ project.client }}</span>
-                            </div>
-                        </div>
-                        <div class="detail-item">
-                            <i class="fas fa-tag"></i>
-                            <div>
-                                <strong>Category</strong>
-                                <span>{{ project.category }}</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Metrics -->
-                    <div class="project-metrics">
-                        <h4>Project Impact</h4>
-                        <div class="metrics-grid">
-                            <div class="metric-item">
-                                <div class="metric-value">40%</div>
-                                <div class="metric-label">Productivity Increase</div>
-                            </div>
-                            <div class="metric-item">
-                                <div class="metric-value">500+</div>
-                                <div class="metric-label">Active Users</div>
-                            </div>
-                            <div class="metric-item">
-                                <div class="metric-value">99.9%</div>
-                                <div class="metric-label">Uptime</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Project Features -->
-<section class="project-features">
-    <div class="container">
-        <h2 class="section-title" data-aos="fade-up">Key Features</h2>
-        <div class="features-grid">
-            {% for feature in project.features %}
-            <div class="feature-card" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
-                <div class="feature-icon">
-                    <i class="fas fa-check-circle"></i>
-                </div>
-                <h4 class="feature-title">{{ feature }}</h4>
-                <p class="feature-description">Advanced implementation of {{ feature.lower() }} with modern best practices.</p>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-
-<!-- Tech Stack -->
-<section class="project-tech-stack">
-    <div class="container">
-        <div class="tech-stack-content" data-aos="fade-up">
-            <h2 class="section-title">Technology Stack</h2>
-            <p class="tech-stack-description">
-                This project leverages cutting-edge technologies to deliver exceptional performance and user experience.
-            </p>
-            <div class="tech-stack-categories">
-                <div class="tech-category">
-                    <h4>Frontend</h4>
-                    <div class="tech-items">
-                        {% for tech in project.tech_stack[:4] %}
-                        <div class="tech-item" data-aos="zoom-in" data-aos-delay="{{ loop.index * 50 }}">
-                            <div class="tech-icon">
-                                <i class="fab fa-{{ tech.lower() }}"></i>
-                            </div>
-                            <span class="tech-name">{{ tech }}</span>
-                        </div>
-                        {% endfor %}
-                    </div>
-                </div>
-                <div class="tech-category">
-                    <h4>Backend & Database</h4>
-                    <div class="tech-items">
-                        {% for tech in project.tech_stack[4:] %}
-                        <div class="tech-item" data-aos="zoom-in" data-aos-delay="{{ loop.index * 50 }}">
-                            <div class="tech-icon">
-                                <i class="fas fa-server"></i>
-                            </div>
-                            <span class="tech-name">{{ tech }}</span>
-                        </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- Project Gallery -->
-<section class="project-gallery">
-    <div class="container">
-        <h2 class="section-title" data-aos="fade-up">Project Gallery</h2>
-        <p class="gallery-description" data-aos="fade-up">
-            Explore different aspects and views of the project through these screenshots and demonstrations.
-        </p>
-        <div class="gallery-grid">
-            {% for image in project.gallery %}
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
-                <img src="{{ url_for('static', filename=image) }}" alt="Project screenshot {{ loop.index }}">
-                <div class="gallery-overlay">
-                    <button class="gallery-zoom" data-image="{{ url_for('static', filename=image) }}">
-                        <i class="fas fa-search-plus"></i>
-                    </button>
-                    <div class="gallery-info">
-                        <h5>Screenshot {{ loop.index }}</h5>
-                        <p>
-                            {{ ['Dashboard View', 'Analytics Panel', 'Mobile Interface', 'Admin Features'][loop.index0]
-                            if loop.index <= 4 else 'Project Feature' }}
-                        </p>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-</section>
+    <div class="case-shell">
 
 
+        <!-- ======================================
+             BACK NAVIGATION
+             ====================================== -->
 
-<!-- Project Development Process -->
-<section class="project-process">
-    <div class="container">
-        <h2 class="section-title" data-aos="fade-up">Development Process</h2>
-        <div class="process-timeline">
-            <div class="process-step" data-aos="fade-right">
-                <div class="step-number">01</div>
-                <div class="step-content">
-                    <h4>Planning & Research</h4>
-                    <p>Comprehensive analysis of requirements and market research to define project scope and objectives.</p>
-                </div>
-            </div>
-            <div class="process-step" data-aos="fade-left">
-                <div class="step-number">02</div>
-                <div class="step-content">
-                    <h4>Design & Prototyping</h4>
-                    <p>Creating wireframes, mockups, and interactive prototypes to visualize the final product.</p>
-                </div>
-            </div>
-            <div class="process-step" data-aos="fade-right">
-                <div class="step-number">03</div>
-                <div class="step-content">
-                    <h4>Development & Testing</h4>
-                    <p>Agile development approach with continuous testing and quality assurance throughout the process.</p>
-                </div>
-            </div>
-            <div class="process-step" data-aos="fade-left">
-                <div class="step-number">04</div>
-                <div class="step-content">
-                    <h4>Deployment & Monitoring</h4>
-                    <p>Production deployment with ongoing monitoring, maintenance, and performance optimization.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+        <div class="case-topbar">
 
-<!-- Project Challenges & Impact -->
-<section class="project-details-section">
-    <div class="container">
-        <div class="project-details-grid">
-            <div class="detail-card" data-aos="fade-right">
-                <div class="detail-icon">
-                    <i class="fas fa-exclamation-triangle"></i>
-                </div>
-                <h3>Challenges Overcome</h3>
-                <p>{{ project.challenges }}</p>
-                <div class="challenge-list">
-                    <div class="challenge-item">
-                        <i class="fas fa-check"></i>
-                        <span>Performance Optimization</span>
-                    </div>
-                    <div class="challenge-item">
-                        <i class="fas fa-check"></i>
-                        <span>Scalability Solutions</span>
-                    </div>
-                    <div class="challenge-item">
-                        <i class="fas fa-check"></i>
-                        <span>Security Implementation</span>
-                    </div>
-                </div>
-            </div>
-            <div class="detail-card" data-aos="fade-left">
-                <div class="detail-icon">
-                    <i class="fas fa-chart-line"></i>
-                </div>
-                <h3>Project Impact</h3>
-                <p>{{ project.impact }}</p>
-                <div class="impact-metrics">
-                    <div class="impact-item">
-                        <div class="impact-number">40%</div>
-                        <div class="impact-label">Efficiency Gain</div>
-                    </div>
-                    <div class="impact-item">
-                        <div class="impact-number">25%</div>
-                        <div class="impact-label">Time Saved</div>
-                    </div>
-                    <div class="impact-item">
-                        <div class="impact-number">500+</div>
-                        <div class="impact-label">Users Served</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+            <a href="{{ url_for('index') }}#projects"
+               class="case-button">
 
-<!-- Related Projects -->
-{% if related_projects %}
-<section class="related-projects">
-  <div class="container">
-    <h2 class="section-title" data-aos="fade-up">Related Projects</h2>
-    <div class="related-projects-grid">
-      {% for related_project in related_projects %}
-      <div class="related-project-card" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
-        <div class="related-project-image">
-          <img 
-            src="{{ url_for('static', filename=related_project.image) }}" 
-            alt="{{ related_project.title }}"
-            class="related-project-img"
-          >
-          <div class="related-project-overlay">
-            <a 
-              href="{{ url_for('project_detail', project_id=related_project.id) }}" 
-              class="btn btn-primary btn-sm"
-            >
-              View Project
+                <i class="fas fa-arrow-left"
+                   aria-hidden="true"></i>
+
+                Back to Projects
+
             </a>
-          </div>
+
+            <span class="case-top-label">
+
+                Project Showcase
+
+            </span>
+
         </div>
-        <div class="related-project-content">
-          <span class="project-category">{{ related_project.category }}</span>
-          <h4 class="related-project-title">{{ related_project.title }}</h4>
-          <p class="related-project-summary">{{ related_project.summary }}</p>
-          <div class="related-project-tech">
-            {% for tech in related_project.tech_stack[:3] %}
-            <span class="tech-tag">{{ tech }}</span>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
 
 
-<!-- Project CTA -->
-<section class="project-cta">
-    <div class="container">
-        <div class="cta-content" data-aos="fade-up">
-            <h3>Interested in Similar Projects?</h3>
-            <p>Let's discuss how we can bring your ideas to life with cutting-edge technology and innovative solutions.</p>
-            <div class="cta-actions">
-                <a href="{{ url_for('index') }}#contact" class="btn btn-primary">
-                    <i class="fas fa-envelope"></i>
-                    Get In Touch
-                </a>
-                <a href="{{ url_for('index') }}#projects" class="btn btn-outline">
-                    <i class="fas fa-folder-open"></i>
-                    View All Projects
-                </a>
+
+        <!-- ======================================
+             PROJECT HEADER
+             ====================================== -->
+
+        <header class="case-header">
+
+            {% if project.category %}
+
+            <span class="case-category">
+
+                {{ project.category }}
+
+            </span>
+
+            {% endif %}
+
+
+            <h1 class="case-title">
+
+                {{ project.title }}
+
+            </h1>
+
+
+            <p class="case-description case-summary">
+
+                {{ project.summary }}
+
+            </p>
+
+
+            <div class="case-meta">
+
+                {% if project.status %}
+
+                <span class="case-status{% if project.status.lower() == 'live' %} case-status-live{% endif %}">
+
+                    <span class="case-status-dot"
+                          aria-hidden="true"></span>
+
+                    {{ project.status }}
+
+                </span>
+
+                {% endif %}
+
+
+                {% if project.timeline %}
+
+                <span class="case-meta-item">
+
+                    <i class="far fa-calendar-alt"
+                       aria-hidden="true"></i>
+
+                    {{ project.timeline }}
+
+                </span>
+
+                {% endif %}
+
+
+                {% if project.client %}
+
+                <span class="case-meta-item">
+
+                    <i class="far fa-building"
+                       aria-hidden="true"></i>
+
+                    {{ project.client }}
+
+                </span>
+
+                {% endif %}
+
             </div>
+
+        </header>
+
+
+
+        <!-- ======================================
+             PROJECT OVERVIEW
+             ====================================== -->
+
+        <div class="case-overview">
+
+
+            <!-- Project screenshot and links -->
+
+            <div class="case-visual">
+
+                {% if project.image %}
+
+                {% set main_image = url_for(
+                    'static',
+                    filename=project.image.split('static/', 1)[-1]
+                ) %}
+
+                <a href="{{ main_image }}"
+                   class="case-cover"
+                   data-case-image
+                   data-caption="{{ project.title }} — Main preview"
+                   aria-label="Enlarge project preview">
+
+                    <img
+                        src="{{ main_image }}"
+                        alt="{{ project.title }} project preview"
+                        fetchpriority="high"
+                        decoding="async">
+
+                    <span class="case-image-expand"
+                          aria-hidden="true">
+
+                        <i class="fas fa-expand-alt"></i>
+
+                    </span>
+
+                </a>
+
+                {% endif %}
+
+
+                <!-- Genuine project links only -->
+
+                <div class="case-project-links">
+
+                    {{ project_link(
+                        project.live_url,
+                        'Live Demo',
+                        'fas fa-globe',
+                        true
+                    ) }}
+
+                    {{ project_link(
+                        project.github_url,
+                        'GitHub',
+                        'fab fa-github'
+                    ) }}
+
+                    {{ project_link(
+                        project.video_url,
+                        'Watch Demo',
+                        'fas fa-play'
+                    ) }}
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Original project description -->
+
+            <div class="case-overview-content">
+
+                <h2 class="case-overview-title">
+
+                    Project Overview
+
+                </h2>
+
+                <p class="case-description">
+
+                    {{ project.description }}
+
+                </p>
+
+
+                <!-- Technology stack -->
+
+                {% if project.tech_stack %}
+
+                <div class="case-technology">
+
+                    <span class="case-small-label">
+
+                        Technology Stack
+
+                    </span>
+
+                    <div class="case-tech-tags">
+
+                        {% for tech in project.tech_stack %}
+
+                        <span class="case-tech-tag">
+
+                            <i class="fas fa-code"
+                               aria-hidden="true"></i>
+
+                            {{ tech }}
+
+                        </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
         </div>
+
+
+
+        <!-- ======================================
+             KEY FEATURES
+             ====================================== -->
+
+        {% if project.features %}
+
+        <section class="case-section"
+                 aria-labelledby="case-features-heading">
+
+            <h2 id="case-features-heading"
+                class="case-section-title">
+
+                Key Features
+
+            </h2>
+
+            <ul class="case-features">
+
+                {% for feature in project.features %}
+
+                <li class="case-feature">
+
+                    <span class="case-feature-icon">
+
+                        <i class="fas fa-check"
+                           aria-hidden="true"></i>
+
+                    </span>
+
+                    <span class="case-feature-text">
+
+                        {{ feature }}
+
+                    </span>
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- ======================================
+             SCREENSHOT GALLERY
+             ====================================== -->
+
+        {% if project.gallery %}
+
+        <section class="case-section"
+                 aria-labelledby="case-gallery-heading">
+
+            <h2 id="case-gallery-heading"
+                class="case-section-title">
+
+                Project Gallery
+
+            </h2>
+
+            <div class="case-gallery-grid">
+
+                {% for image in project.gallery %}
+
+                {% set gallery_image = url_for(
+                    'static',
+                    filename=image.split('static/', 1)[-1]
+                ) %}
+
+                <a href="{{ gallery_image }}"
+                   class="case-gallery-card"
+                   data-case-image
+                   data-caption="{{ project.title }} — Screenshot {{ loop.index }}"
+                   aria-label="Enlarge screenshot {{ loop.index }}">
+
+                    <img
+                        src="{{ gallery_image }}"
+                        alt="{{ project.title }} screenshot {{ loop.index }}"
+                        loading="lazy"
+                        decoding="async">
+
+                    <span class="case-image-expand"
+                          aria-hidden="true">
+
+                        <i class="fas fa-expand-alt"></i>
+
+                    </span>
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- ======================================
+             PROJECT CHALLENGES & IMPACT
+             ====================================== -->
+
+        {% if project.challenges or project.impact %}
+
+        <section class="case-section"
+                 aria-labelledby="case-insights-heading">
+
+            <h2 id="case-insights-heading"
+                class="case-section-title">
+
+                Project Insights
+
+            </h2>
+
+            <div class="case-insights">
+
+
+                {% if project.challenges %}
+
+                <article class="case-insight-card">
+
+                    <div class="case-insight-heading">
+
+                        <span class="case-insight-icon">
+
+                            <i class="fas fa-lightbulb"
+                               aria-hidden="true"></i>
+
+                        </span>
+
+                        <h3 class="case-insight-title">
+
+                            Technical Challenges
+
+                        </h3>
+
+                    </div>
+
+                    <p class="case-description">
+
+                        {{ project.challenges }}
+
+                    </p>
+
+                </article>
+
+                {% endif %}
+
+
+
+                {% if project.impact %}
+
+                <article class="case-insight-card">
+
+                    <div class="case-insight-heading">
+
+                        <span class="case-insight-icon">
+
+                            <i class="fas fa-bullseye"
+                               aria-hidden="true"></i>
+
+                        </span>
+
+                        <h3 class="case-insight-title">
+
+                            Project Impact
+
+                        </h3>
+
+                    </div>
+
+                    <p class="case-description">
+
+                        {{ project.impact }}
+
+                    </p>
+
+                </article>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+
+        <!-- ======================================
+             RELATED PROJECTS
+             ====================================== -->
+
+        {% if related_projects %}
+
+        <section class="case-section"
+                 aria-labelledby="case-related-heading">
+
+            <h2 id="case-related-heading"
+                class="case-section-title">
+
+                Explore More Projects
+
+            </h2>
+
+            <div class="case-related-grid">
+
+                {% for related in related_projects %}
+
+                <a href="{{ url_for('project_detail', project_id=related.id) }}"
+                   class="case-related-card">
+
+                    {% if related.image %}
+
+                    <div class="case-related-image">
+
+                        <img
+                            src="{{ url_for('static', filename=related.image.split('static/', 1)[-1]) }}"
+                            alt=""
+                            loading="lazy"
+                            decoding="async">
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <div class="case-related-text">
+
+                        {% if related.category %}
+
+                        <span class="case-related-category">
+
+                            {{ related.category }}
+
+                        </span>
+
+                        {% endif %}
+
+
+                        <h3 class="case-related-title">
+
+                            {{ related.title }}
+
+                        </h3>
+
+                    </div>
+
+
+                    <i class="fas fa-arrow-right case-related-arrow"
+                       aria-hidden="true"></i>
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
     </div>
+
 </section>
 
-<!-- Image Modal -->
-<div class="image-modal" id="image-modal">
-    <div class="modal-overlay"></div>
-    <div class="modal-content">
-        <button class="modal-close" id="modal-close">
-            <i class="fas fa-times"></i>
-        </button>
-        <img id="modal-image" src="/placeholder.svg" alt="">
-        <div class="modal-navigation">
-            <button class="modal-nav-btn" id="modal-prev">
-                <i class="fas fa-chevron-left"></i>
+
+
+<!-- ==============================================
+     ACCESSIBLE IMAGE VIEWER
+     Independent of the legacy gallery JavaScript
+     ============================================== -->
+
+<dialog id="case-viewer"
+        class="case-viewer"
+        aria-labelledby="case-viewer-title">
+
+    <div class="case-viewer-shell">
+
+
+        <!-- Top controls -->
+
+        <div class="case-viewer-toolbar">
+
+            <span id="case-viewer-title"
+                  class="case-viewer-title">
+
+                Project Preview
+
+            </span>
+
+            <button type="button"
+                    id="case-viewer-close"
+                    class="case-viewer-button case-viewer-close"
+                    aria-label="Close image preview"
+                    title="Close"
+                    autofocus>
+
+                <i class="fas fa-times"
+                   aria-hidden="true"></i>
+
             </button>
-            <button class="modal-nav-btn" id="modal-next">
-                <i class="fas fa-chevron-right"></i>
-            </button>
+
         </div>
+
+
+        <!-- Selected image -->
+
+        <div class="case-viewer-image-frame">
+
+            <img id="case-viewer-image"
+                 class="case-viewer-image"
+                 alt="">
+
+        </div>
+
+
+        <!-- Bottom controls -->
+
+        <div class="case-viewer-controls">
+
+            <div class="case-viewer-navigation">
+
+                <button type="button"
+                        id="case-viewer-prev"
+                        class="case-viewer-button case-viewer-nav"
+                        aria-label="Previous image"
+                        title="Previous image">
+
+                    <i class="fas fa-chevron-left"
+                       aria-hidden="true"></i>
+
+                </button>
+
+
+                <span id="case-viewer-count"
+                      class="case-viewer-count"
+                      role="status"
+                      aria-live="polite"></span>
+
+
+                <button type="button"
+                        id="case-viewer-next"
+                        class="case-viewer-button case-viewer-nav"
+                        aria-label="Next image"
+                        title="Next image">
+
+                    <i class="fas fa-chevron-right"
+                       aria-hidden="true"></i>
+
+                </button>
+
+            </div>
+
+
+            <a id="case-viewer-original"
+               class="case-viewer-button"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <i class="fas fa-arrow-up-right-from-square"
+                   aria-hidden="true"></i>
+
+                Open Original
+
+            </a>
+
+        </div>
+
     </div>
-</div>
+
+</dialog>
+
+
+{% endblock %}
+
+
+
+{% block page_scripts %}
+
+<script>
+
+/* =====================================================
+   ADYAPRANA.COM 2.0
+   Project Screenshot Viewer
+   ===================================================== */
+
+(() => {
+
+    'use strict';
+
+    const viewer = document.getElementById(
+        'case-viewer'
+    );
+
+    const image = document.getElementById(
+        'case-viewer-image'
+    );
+
+    const title = document.getElementById(
+        'case-viewer-title'
+    );
+
+    const count = document.getElementById(
+        'case-viewer-count'
+    );
+
+    const original = document.getElementById(
+        'case-viewer-original'
+    );
+
+    const closeButton = document.getElementById(
+        'case-viewer-close'
+    );
+
+    const previousButton = document.getElementById(
+        'case-viewer-prev'
+    );
+
+    const nextButton = document.getElementById(
+        'case-viewer-next'
+    );
+
+    const links = Array.from(
+        document.querySelectorAll('[data-case-image]')
+    );
+
+
+    /* Older browsers retain normal image links */
+
+    if (
+        !viewer ||
+        !image ||
+        !title ||
+        !count ||
+        !original ||
+        !closeButton ||
+        !previousButton ||
+        !nextButton ||
+        !links.length ||
+        typeof viewer.showModal !== 'function'
+    ) {
+        return;
+    }
+
+
+    let currentIndex = 0;
+    let previousFocus = null;
+
+
+    /* ----------------------------------------------
+       Display selected image
+       ---------------------------------------------- */
+
+    function displayImage(index) {
+
+        currentIndex =
+            (index + links.length) % links.length;
+
+        const selected = links[currentIndex];
+
+        const caption =
+            selected.dataset.caption ||
+            'Project Screenshot';
+
+        image.src = selected.href;
+        image.alt = caption;
+
+        title.textContent = caption;
+
+        original.href = selected.href;
+
+        count.textContent =
+            `${currentIndex + 1} / ${links.length}`;
+
+        previousButton.disabled =
+            links.length <= 1;
+
+        nextButton.disabled =
+            links.length <= 1;
+    }
+
+
+    /* ----------------------------------------------
+       Open preview
+       ---------------------------------------------- */
+
+    links.forEach((link, index) => {
+
+        link.addEventListener('click', event => {
+
+            // Preserve normal browser link behavior
+            // when opening images in another tab.
+
+            if (
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.ctrlKey ||
+                event.metaKey ||
+                event.shiftKey ||
+                event.altKey
+            ) {
+                return;
+            }
+
+            event.preventDefault();
+
+            previousFocus = link;
+
+            displayImage(index);
+
+            try {
+
+                if (!viewer.open) {
+
+                    viewer.showModal();
+
+                }
+
+                document.documentElement.classList.add(
+                    'case-viewer-open'
+                );
+
+                closeButton.focus({
+                    preventScroll: true
+                });
+
+            } catch (_) {
+
+                // Open image directly if modal fails.
+
+                window.location.assign(link.href);
+            }
+        });
+
+    });
+
+
+    /* ----------------------------------------------
+       Previous and next image
+       ---------------------------------------------- */
+
+    previousButton.addEventListener('click', () => {
+
+        displayImage(currentIndex - 1);
+
+    });
+
+    nextButton.addEventListener('click', () => {
+
+        displayImage(currentIndex + 1);
+
+    });
+
+
+    /* ----------------------------------------------
+       Close preview
+       ---------------------------------------------- */
+
+    closeButton.addEventListener('click', () => {
+
+        viewer.close();
+
+    });
+
+
+    /* Clicking outside the dialog closes it */
+
+    viewer.addEventListener('click', event => {
+
+        if (event.target === viewer) {
+
+            viewer.close();
+
+        }
+
+    });
+
+
+    /* ----------------------------------------------
+       Keyboard navigation
+       ---------------------------------------------- */
+
+    viewer.addEventListener('keydown', event => {
+
+        if (event.key === 'ArrowLeft') {
+
+            event.preventDefault();
+
+            displayImage(currentIndex - 1);
+
+        }
+
+        if (event.key === 'ArrowRight') {
+
+            event.preventDefault();
+
+            displayImage(currentIndex + 1);
+
+        }
+
+        // Escape is handled by the native dialog.
+
+    });
+
+
+    /* ----------------------------------------------
+       Mobile swipe navigation
+       ---------------------------------------------- */
+
+    let touchStartX = null;
+    let touchStartY = null;
+
+    image.addEventListener('touchstart', event => {
+
+        if (event.touches.length !== 1) {
+
+            touchStartX = null;
+            touchStartY = null;
+
+            return;
+        }
+
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+
+    }, { passive: true });
+
+
+    image.addEventListener('touchcancel', () => {
+
+        touchStartX = null;
+        touchStartY = null;
+
+    }, { passive: true });
+
+
+    image.addEventListener('touchend', event => {
+
+        if (
+            touchStartX === null ||
+            touchStartY === null ||
+            !event.changedTouches.length
+        ) {
+            return;
+        }
+
+        const differenceX =
+            touchStartX -
+            event.changedTouches[0].clientX;
+
+        const differenceY =
+            touchStartY -
+            event.changedTouches[0].clientY;
+
+        if (
+            Math.abs(differenceX) > 55 &&
+            Math.abs(differenceX) >
+                Math.abs(differenceY) * 1.5
+        ) {
+
+            displayImage(
+                currentIndex +
+                (differenceX > 0 ? 1 : -1)
+            );
+        }
+
+        touchStartX = null;
+        touchStartY = null;
+
+    }, { passive: true });
+
+
+    /* ----------------------------------------------
+       Restore page after closing
+       ---------------------------------------------- */
+
+    viewer.addEventListener('close', () => {
+
+        document.documentElement.classList.remove(
+            'case-viewer-open'
+        );
+
+        if (
+            previousFocus &&
+            previousFocus.isConnected
+        ) {
+
+            previousFocus.focus({
+                preventScroll: true
+            });
+
+        }
+
+    });
+
+})();
+
+</script>
+
 {% endblock %}

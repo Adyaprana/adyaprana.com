@@ -1,137 +1,445 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}adyaprana.com{% endblock %}</title>
-    <link rel="icon" type="image/png" sizes="96x96" href="{{ url_for('static', filename='images/favicon/favicon-96x96.png') }}">
-<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon/favicon.svg') }}">
-<link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon/favicon.ico') }}">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/favicon/apple-touch-icon.png') }}">
-<link rel="manifest" href="{{ url_for('static', filename='images/favicon/site.webmanifest') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <!-- CSS -->
+    {# SEO: use the same public origin and routes as app.py's sitemap. #}
+    {% set site_origin = site_origin | default('https://www.adyaprana.com') %}
+    {% set endpoint = request.endpoint %}
+    {% set is_blog_list = endpoint == 'social' and request.args.get('view') == 'blog' %}
+    {% set canonical_path = none %}
+    {% set preview_image = 'images/hero-profile.jpg' %}
+    {% set page_title = 'Adyaprana Pradhan | Software Developer & Python Backend Engineering' %}
+    {% set page_description = 'Adyaprana Pradhan — software developer focused on Python backend engineering, REST APIs, databases and web applications. Explore projects, certificates and technical articles.' %}
+
+    {% if project is defined and project %}
+        {% set page_title = project.title ~ ' | Adyaprana Pradhan' %}
+        {% set page_description = project.summary %}
+        {% set preview_image = project.image %}
+        {% set canonical_path = url_for('project_detail', project_id=project.id) %}
+    {% elif post is defined and post %}
+        {% set page_title = post.title ~ ' | Adyaprana Pradhan' %}
+        {% set page_description = post.excerpt %}
+        {% set preview_image = post.image %}
+        {% set canonical_path = url_for('blog_post', post_id=post.id) %}
+    {% elif endpoint in ['index', 'projects'] %}
+        {% set canonical_path = url_for('index') %}
+    {% elif endpoint == 'certificates' %}
+        {% set page_title = 'Certificates & Professional Learning | Adyaprana Pradhan' %}
+        {% set page_description = 'Explore Adyaprana Pradhan’s certificates and continued learning in software development, artificial intelligence and related technologies.' %}
+        {% set canonical_path = url_for('certificates') %}
+    {% elif is_blog_list or endpoint == 'blog' %}
+        {% set page_title = 'Technical Blog | Adyaprana Pradhan' %}
+        {% set page_description = 'Technical articles and practical guides on Python, Flask, machine learning, DevOps, Git and GitHub by Adyaprana Pradhan.' %}
+        {% set canonical_path = url_for('social', view='blog') %}
+    {% elif endpoint == 'social' %}
+        {% set page_title = 'Social & Professional Updates | Adyaprana Pradhan' %}
+        {% set page_description = 'Follow Adyaprana Pradhan’s project updates, backend engineering journey, coding practice and professional posts.' %}
+        {% set canonical_path = url_for('social') %}
+    {% endif %}
+
+    {# Preserve existing child template title blocks; distinguish the two Social tabs. #}
+    <title>{% if endpoint == 'social' %}{{ page_title }}{% else %}{% block title %}{{ page_title }}{% endblock %}{% endif %}</title>
+    {% set meta_title = page_title if endpoint == 'social' else self.title() | striptags %}
+    {% set preview_url = site_origin ~ url_for('static', filename=preview_image) %}
+    {% set canonical_url = site_origin ~ canonical_path if canonical_path else none %}
+
+    <meta name="description" content="{{ page_description }}">
+    <meta name="author" content="Adyaprana Pradhan">
+    {% if canonical_url %}
+        <link rel="canonical" href="{{ canonical_url }}">
+        <meta name="robots" content="index, follow, max-image-preview:large">
+        <meta property="og:url" content="{{ canonical_url }}">
+    {% else %}
+        <meta name="robots" content="noindex, follow">
+    {% endif %}
+
+    <!-- Social previews: LinkedIn, WhatsApp, Facebook and X. -->
+    <meta property="og:site_name" content="Adyaprana.com">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:title" content="{{ meta_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:type" content="{{ 'article' if post is defined and post else 'website' }}">
+    <meta property="og:image" content="{{ preview_url }}">
+    <meta property="og:image:alt" content="{{ page_title }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ meta_title }}">
+    <meta name="twitter:description" content="{{ page_description }}">
+    <meta name="twitter:image" content="{{ preview_url }}">
+    <meta name="twitter:image:alt" content="{{ page_title }}">
+    {% if post is defined and post and post.date %}
+        <meta property="article:published_time" content="{{ post.date }}">
+        <meta property="article:author" content="{{ site_origin }}{{ url_for('index') }}">
+    {% endif %}
+
+    {# Structured data is serialized safely; no invented employer or ratings. #}
+    {% if endpoint == 'index' %}
+        {% set person_id = site_origin ~ '/#person' %}
+        {% set schema = {
+            '@context': 'https://schema.org',
+            '@graph': [
+                {
+                    '@type': 'Person', '@id': person_id,
+                    'name': 'Adyaprana Pradhan',
+                    'url': site_origin ~ '/',
+                    'image': preview_url,
+                    'jobTitle': 'Software Developer',
+                    'sameAs': [
+                        'https://github.com/Adyaprana',
+                        'https://www.linkedin.com/in/adyaprana21/',
+                        'https://leetcode.com/u/Adyaprana/'
+                    ]
+                },
+                {
+                    '@type': 'WebSite', '@id': site_origin ~ '/#website',
+                    'name': 'Adyaprana.com', 'url': site_origin ~ '/',
+                    'description': page_description,
+                    'inLanguage': 'en', 'author': {'@id': person_id}
+                }
+            ]
+        } %}
+        <script type="application/ld+json">{{ schema | tojson }}</script>
+    {% elif post is defined and post and canonical_url %}
+        {% set schema = {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            'headline': post.title,
+            'description': page_description,
+            'image': preview_url,
+            'datePublished': post.date,
+            'author': {'@type': 'Person', 'name': post.author, 'url': site_origin ~ '/'},
+            'mainEntityOfPage': canonical_url,
+            'url': canonical_url,
+            'inLanguage': 'en'
+        } %}
+        <script type="application/ld+json">{{ schema | tojson }}</script>
+    {% endif %}
+
+    <!-- Set the explicit saved theme before CSS to avoid a flash. -->
+    <script>
+        (() => {
+            const root = document.documentElement;
+            let theme = 'dark';
+            try {
+                if (localStorage.getItem('adyaprana.theme') === 'light') {
+                    theme = 'light';
+                }
+            } catch (_) { /* Dark remains the default. */ }
+            root.dataset.theme = theme;
+            root.style.colorScheme = theme;
+        })();
+    </script>
+
+    {% block extra_head %}{% endblock %}
+
+    <!-- Existing favicon assets -->
+    <link rel="icon" type="image/png" sizes="96x96"
+          href="{{ url_for('static', filename='images/favicon/favicon-96x96.png') }}">
+    <link rel="icon" type="image/svg+xml"
+          href="{{ url_for('static', filename='images/favicon/favicon.svg') }}">
+    <link rel="shortcut icon"
+          href="{{ url_for('static', filename='images/favicon/favicon.ico') }}">
+    <link rel="apple-touch-icon" sizes="180x180"
+          href="{{ url_for('static', filename='images/favicon/apple-touch-icon.png') }}">
+    <link rel="manifest"
+          href="{{ url_for('static', filename='images/favicon/site.webmanifest') }}">
+
+    <!-- Keep typography and icon rendering consistent across all templates. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet"
+          href="https://unpkg.com/aos@2.3.1/dist/aos.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/blog-social.css') }}">
-+   <!-- AOS animations CSS -->
-+   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
 
+    {% block page_styles %}{% endblock %}
 
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- All navigation remains usable without JavaScript. -->
+    <noscript>
+        <style>
+            html { scroll-padding-top: 16px !important; }
+            [data-aos] { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+            body .navbar.glass-nav { position: static !important; margin: 12px auto; }
+            body .navbar .nav-container { height: auto; flex-wrap: wrap; padding: 12px; }
+            body .navbar.glass-nav .nav-menu {
+                position: static !important;
+                display: flex !important;
+                flex-direction: row;
+                flex-wrap: wrap;
+                width: 100%;
+                max-width: none;
+                height: auto;
+                max-height: none;
+                opacity: 1 !important;
+                visibility: visible !important;
+                pointer-events: auto !important;
+                transform: none !important;
+                overflow: visible;
+            }
+            body .navbar .nav-controls { display: none; }
+        </style>
+    </noscript>
 </head>
-<body>
-    <!-- base.html -->
 
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
+<body id="page-top">
+
+    <!-- Accessibility shortcut -->
+    <a class="skip-link" href="#site-main">
+        Skip to content
+    </a>
+
+    <!-- Shared Liquid Glass navigation -->
+    <nav class="navbar glass-nav"
+         id="navbar"
+         aria-label="Primary navigation">
+
         <div class="nav-container">
+
+            <!-- Brand -->
             <div class="nav-logo">
-                <a href="{{ url_for('index') }}" class="logo-text">Portfolio</a>
+                <a href="{{ url_for('index') }}"
+                   class="logo-text"
+                   aria-label="Adyaprana.com home">
+                    Portfolio
+                </a>
             </div>
-            
-            <!-- Desktop Navigation -->
+
+            <!-- Navigation links -->
             <div class="nav-menu" id="nav-menu">
-                <a href="{{ url_for('index') }}" class="nav-link" data-page="home">
-                    <i class="fas fa-home"></i>
+
+                <a href="{{ url_for('index') }}"
+                   class="nav-link"
+                   data-page="home">
+                    <i class="fas fa-home" aria-hidden="true"></i>
                     <span>Home</span>
                 </a>
-                <a href="{{ url_for('index') }}#about" class="nav-link" data-section="about">
-                    <i class="fas fa-user"></i>
+
+                <a href="{{ url_for('index') }}#about"
+                   class="nav-link"
+                   data-section="about">
+                    <i class="fas fa-user" aria-hidden="true"></i>
                     <span>About</span>
                 </a>
-                <a href="{{ url_for('index') }}#projects" class="nav-link" data-section="projects">
-                    <i class="fas fa-folder-open"></i>
+
+                <a href="{{ url_for('index') }}#projects"
+                   class="nav-link"
+                   data-section="projects">
+                    <i class="fas fa-folder-open" aria-hidden="true"></i>
                     <span>Projects</span>
                 </a>
-                <a href="{{ url_for('blog') }}" class="nav-link" data-page="blog">
-                    <i class="fas fa-blog"></i>
-                    <span>Blog</span>
+
+                <a href="{{ url_for('certificates') }}"
+                   class="nav-link"
+                   data-page="certificates">
+                    <i class="fas fa-award" aria-hidden="true"></i>
+                    <span>Certificates</span>
                 </a>
-                <a href="{{ url_for('social') }}" class="nav-link" data-page="social">
-                    <i class="fas fa-share-alt"></i>
+
+                <a href="{{ url_for('social') }}"
+                   class="nav-link"
+                   data-page="social">
+                    <i class="fas fa-share-alt" aria-hidden="true"></i>
                     <span>Social</span>
                 </a>
-                <a href="{{ url_for('index') }}#education" class="nav-link" data-section="education">
-                    <i class="fas fa-graduation-cap"></i>
+
+                <a href="{{ url_for('index') }}#education"
+                   class="nav-link"
+                   data-section="education">
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
                     <span>Education</span>
                 </a>
-                <a href="{{ url_for('index') }}#future" class="nav-link" data-section="future">
-                    <i class="fas fa-rocket"></i>
+
+                <a href="{{ url_for('index') }}#future"
+                   class="nav-link"
+                   data-section="future">
+                    <i class="fas fa-rocket" aria-hidden="true"></i>
                     <span>Future</span>
                 </a>
-                <a href="{{ url_for('index') }}#contact" class="nav-link" data-section="contact">
-                    <i class="fas fa-envelope"></i>
+
+                <a href="{{ url_for('index') }}#contact"
+                   class="nav-link"
+                   data-section="contact">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
                     <span>Contact</span>
                 </a>
-                 <!-- <a href="{{ url_for('index') }}#github" class="nav-link" data-section="contact">
-                    <i class="fas fa-envelope"></i>
-                    <span>github</span>
-                     <a href="{{ url_for('index') }}#linkedin" class="nav-link" data-section="contact">
-                    <i class="fas fa-envelope"></i>
-                    <span>linkedin</span> -->
-                </a>
-                </a>
+
             </div>
-            
+
+            <!-- Shared glass controls -->
             <div class="nav-controls">
-                <button class="theme-toggle" id="theme-toggle">
-                    <i class="fas fa-moon" id="theme-icon"></i>
+
+                <!-- Theme control -->
+                <button type="button"
+                        class="theme-toggle glass-control"
+                        id="theme-toggle"
+                        aria-label="Toggle color theme"
+                        title="Toggle color theme">
+
+                    <i class="fas fa-moon"
+                       id="theme-icon"
+                       aria-hidden="true"></i>
+
                 </button>
-                <button class="mobile-toggle" id="mobile-toggle">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+
+                <!-- Mobile navigation control -->
+                <button type="button"
+                        class="mobile-toggle glass-control"
+                        id="mobile-toggle"
+                        aria-label="Toggle navigation menu"
+                        aria-controls="nav-menu"
+                        aria-expanded="false">
+
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+
                 </button>
+
             </div>
+
         </div>
+
     </nav>
 
-    <!-- Main Content -->
-    <main>
+    <!-- Dynamic page content -->
+    <main id="site-main" tabindex="-1">
+
         {% block content %}{% endblock %}
+
     </main>
 
-    <!-- Footer -->
+    <!-- Shared footer -->
     <footer class="footer">
+
         <div class="footer-container">
+
             <div class="footer-content">
+
+                <!-- Personal brand -->
                 <div class="footer-logo">
-                    <span class="logo-text">Adyaprana Pradhan</span>
+                    <span class="logo-text">
+                        Adyaprana Pradhan
+                    </span>
                 </div>
-                <p class="footer-tagline">Full-Stack Developer | AI/ML Enthusiast | DevOps Learner</p>
-                <div class="footer-social">
-                    <a href="https://github.com/Adyaprana" target="_blank" class="social-link">
-                        <i class="fab fa-github"></i>
+
+                <p class="footer-tagline">
+                    Software Developer | Python Backend Engineering
+                </p>
+
+                <!-- Professional links -->
+                <div class="footer-social" aria-label="Professional links">
+
+                    <a href="https://github.com/Adyaprana"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-link glass-control"
+                       aria-label="GitHub">
+
+                        <i class="fab fa-github" aria-hidden="true"></i>
+
                     </a>
-                    <a href="https://www.linkedin.com/in/adyaprana21/" target="_blank" class="social-link">
-                        <i class="fab fa-linkedin"></i>
+
+                    <a href="https://www.linkedin.com/in/adyaprana21/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-link glass-control"
+                       aria-label="LinkedIn">
+
+                        <i class="fab fa-linkedin" aria-hidden="true"></i>
+
                     </a>
-                    <a href="mailto:adyaprana21@gmail.com" class="social-link">
-                        <i class="fas fa-envelope"></i>
+
+                    <a href="https://leetcode.com/u/Adyaprana/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-link glass-control"
+                       aria-label="LeetCode profile"
+                       title="LeetCode">
+
+                        <svg viewBox="0 0 24 24"
+                             width="18"
+                             height="18"
+                             fill="none"
+                             aria-hidden="true">
+
+                            <path d="M13.5 3.5L5.7 11.3
+                                     Q3 14 5.7 16.7L9 20
+                                     Q11.7 22.7 14.4 20L18 16.4"
+                                  stroke="currentColor"
+                                  stroke-width="2.3"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+
+                            <path d="M9 8L13 4L18 9"
+                                  stroke="#f59e0b"
+                                  stroke-width="2.3"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+
+                            <path d="M10 14H21"
+                                  stroke="currentColor"
+                                  stroke-width="2.3"
+                                  stroke-linecap="round"/>
+
+                        </svg>
+
+                    </a>
+
+                    <a href="mailto:adyaprana21@gmail.com"
+                       class="social-link glass-control"
+                       aria-label="Email">
+
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+
                     </a>
 
                 </div>
+
+                <!-- Footer bottom -->
                 <div class="footer-bottom">
-                    <p>&copy; <span id="current-year"></span> 
-                        <a href="https://www.adyaprana.com/" target="_blank" style="text-decoration: none; color: inherit;">
+
+                    <p>
+                        &copy; <span id="current-year">{{ current_year }}</span>
+
+                        <a href="{{ url_for('index') }}"
+                           style="text-decoration: none; color: inherit;">
                             Adyaprana
-                        </a>. All rights reserved.
-                     </p>
+                        </a>.
+
+                        All rights reserved.
+                    </p>
+
+                    <a href="#page-top"
+                       class="back-to-top"
+                       aria-label="Back to top">
+
+                        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                        Back to top
+
+                    </a>
+
                 </div>
+
             </div>
+
         </div>
+
     </footer>
 
-    <!-- JavaScript -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/blog-social.js') }}"></script>
+    <!-- JavaScript dependencies -->
+    <script defer
+            src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Shared application JavaScript; page scripts stay in their templates. -->
+    <script defer
+            src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <!-- Optional page-specific JavaScript -->
+    {% block page_scripts %}{% endblock %}
+
 </body>
 </html>
