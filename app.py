@@ -294,51 +294,7 @@ projects_data = [
     },
     {
         "id": 4,
-        "title": "Leela Kshetra - Temple Info Web App",
-        "summary": "A responsive web application presenting temple history, rituals, events and community information.",
-        "image": "images/project4.png",
-        "description": (
-            "Leela Kshetra is an informational web application for a neighborhood temple, built "
-            "with Python and Flask. It presents the temple’s cultural heritage, rituals, events, "
-            "gallery and donation information through an accessible interface."
-        ),
-        "features": [
-            "Temple information and history",
-            "Ritual and event information",
-            "Donation information",
-            "Image gallery of deities and festivals",
-            "Responsive navigation",
-            "Multi-page web interface",
-        ],
-        "tech_stack": ["Python", "Flask", "HTML5", "CSS3", "JavaScript", "Jinja2"],
-        "github_url": "https://github.com/Adyaprana/Leela-Kshetra",
-        "live_url": "https://leela-kshetra.vercel.app/",
-        "video_url": "https://x.com/Adyaprana21/status/1936091444067901757",
-        "gallery": [
-            "images/project4_1.png",
-            "images/project4_2.png",
-            "images/project4_3.png",
-            "images/project4_4.png",
-            "images/project4_5.png",
-            "images/project4_6.png",
-        ],
-        "challenges": (
-            "Organizing cultural and spiritual information into a clear, easy-to-navigate web "
-            "interface for a broad audience."
-        ),
-        "impact": (
-            "Demonstrates an early practical web development project focused on presenting local "
-            "cultural and community information online."
-        ),
-        "timeline": "2 months for MVP, followed by 2 weeks of bug fixes and deployment",
-        "category": "Cultural & Spiritual",
-        "status": "Live",
-        "client": "Real Neighborhood Temple",
-    },
-
-    {
-        "id": 4,
-        "title": "Leela Kshetra 2.0 - Digital Temple Platform",
+        "title": "Leela Kshetra 2.0 - Temple Info Web App",
 
         "summary": (
             "A modern devotional platform featuring an interactive "
