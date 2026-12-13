@@ -79,7 +79,7 @@ The glass effects are implemented using standard web CSS rather than Apple's nat
 - 🧑‍💼 **Personal Portfolio** — Professional introduction, technical skills, education and résumé preview.
 - 🫧 **Liquid Glass UI** — Translucent navigation, cards, controls and buttons with theme-aware glass materials.
 - 📂 **Project Showcase** — Eight featured projects with dedicated detail pages, technology stacks, screenshot galleries and repository links.
-- 🏅 **Certificates & Credentials** — Eleven professional certificates with image previews and PDF documents.
+- 🏅 **Certificates & Credentials** — Twelve professional and academic credentials, including research paper presentation, with image previews and PDF documents.
 - 📝 **Technical Blog** — Four articles with code examples, copy-code controls and sharing options.
 - 🌐 **Social Activity** — Seventeen curated social post records alongside the technical journal.
 - 🌓 **Light & Dark Mode** — Dark mode by default, with a persistent user-selected theme.
