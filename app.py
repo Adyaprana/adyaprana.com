@@ -335,6 +335,119 @@ projects_data = [
         "status": "Live",
         "client": "Real Neighborhood Temple",
     },
+
+    {
+        "id": 4,
+        "title": "Leela Kshetra 2.0 - Digital Temple Platform",
+
+        "summary": (
+            "A modern devotional platform featuring an interactive "
+            "Odia Panjika, SQLite integration, responsive image delivery "
+            "and performance-optimized mobile-first design."
+        ),
+
+        "image": "images/project4.png",
+
+        "description": (
+            "Leela Kshetra is a digital platform developed for the "
+            "Jagannath and Radhakrishna Temple in Badamandaruni, "
+            "Balasore, Odisha. Originally built as my first client "
+            "web development project, it has been completely redesigned "
+            "and technically upgraded in Version 2.0. "
+
+            "The platform combines traditional spiritual heritage "
+            "with a modern, accessible and mobile-first experience. "
+            "It includes an interactive Odia Panjika powered by a "
+            "pre-computed, read-only SQLite database, providing daily "
+            "Tithi, Nakshatra, sunrise, sunset and regional festival "
+            "information through December 2030 without external "
+            "calendar API requests at runtime. "
+
+            "The application uses modular Flask components, optimized "
+            "WebP images, dynamic SEO metadata and reusable Jinja2 "
+            "templates to improve performance and maintainability."
+        ),
+
+        "features": [
+            "Complete redesign of all 10 website pages",
+            "Interactive SQLite-powered Odia Panjika",
+            "Daily Tithi, Nakshatra and astronomical information",
+            "Database-driven festival calendar through 2030",
+            "Zero external calendar API requests at runtime",
+            "313 responsive WebP image variants",
+            "Optimized temple gallery with pagination and filtering",
+            "Spiritual articles, devotional quotes and puja information",
+            "Integrated visitor information and Google Maps satellite view",
+            "Dynamic sitemap, canonical URLs and structured data",
+            "Automated SEO verification",
+            "Mobile-first and accessible user interface",
+        ],
+
+        "tech_stack": [
+            "Python",
+            "Flask",
+            "SQLite",
+            "Jinja2",
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "Pillow",
+            "WebP",
+            "Vercel",
+        ],
+
+        "github_url": "https://github.com/Adyaprana/Leela-Kshetra",
+
+        "live_url": "https://leela-kshetra.vercel.app/",
+
+        "video_url": "",
+
+        "gallery": [
+            "images/project4_1.png",
+            "images/project4_2.png",
+            "images/project4_3.png",
+            "images/project4_4.png",
+            "images/project4_5.png",
+            "images/project4_6.png",
+        ],
+
+        "challenges": (
+            "Modernizing a legacy client project while preserving its "
+            "cultural identity and existing devotional content. "
+            "Key technical challenges included integrating a regional "
+            "calendar without relying on external APIs, optimizing "
+            "large photographic assets, improving mobile usability, "
+            "and restructuring the Flask application for easier "
+            "long-term maintenance."
+        ),
+
+        "impact": (
+            "Reduced photograph storage by 77.18%, from 148.70 MiB "
+            "to 33.93 MiB, and reduced favicon size by 99.56%. "
+            "Generated 313 optimized WebP image variants to improve "
+            "image delivery across devices. "
+
+            "Production homepage PageSpeed Insights tests on "
+            "December 13, 2026, recorded scores of 100/100 in "
+            "Performance, Accessibility, Best Practices and SEO "
+            "on both mobile and desktop. "
+
+            "The platform provides devotees with a centralized "
+            "digital resource for temple traditions, spiritual "
+            "content, festivals and visitor information."
+        ),
+
+        "timeline": (
+            "Initial MVP: 2 months | Version 2.0: December 2026"
+        ),
+
+        "category": "Cultural & Spiritual",
+
+        "status": "Live",
+
+        "client": "Jagannath & Radhakrishna Temple, Badamandaruni",
+    },
+
     {
         "id": 3,
         "title": "Smart Fitness Tracking System",
